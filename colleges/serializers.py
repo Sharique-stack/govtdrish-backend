@@ -1,15 +1,34 @@
 from rest_framework import serializers
-from .models import College, Course, Lead, Scholarship, CollegeOutcome, Alumni
+from .models import College, CollegeSource, Course, Lead, Ranking, Scholarship, CollegeOutcome, Alumni
+from .queries import ranked_colleges
 
 class CourseSerializer(serializers.ModelSerializer):
-    total_fees = serializers.SerializerMethodField()  # temporary placeholder; Task 4 replaces it
+    exams_accepted = serializers.SlugRelatedField(many=True, read_only=True, slug_field="short_name")
+    duration_years = serializers.DecimalField(max_digits=3, decimal_places=1, coerce_to_string=False, read_only=True)
+    total_fees = serializers.SerializerMethodField()
 
     def get_total_fees(self, obj):
-        return None
+        return obj.fee_amount if obj.fee_period == "whole programme" else None
 
     class Meta:
         model = Course
-        fields = ['id', 'name', 'seats', 'total_fees', 'eligibility']
+        fields = [
+            'id', 'name', 'duration_years', 'seats', 'seats_academic_year', 'eligibility',
+            'exams_accepted', 'fee_amount', 'fee_period', 'fee_academic_year', 'fee_source_url',
+            'total_fees',
+        ]
+
+class CollegeSourceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CollegeSource
+        fields = ['url', 'title', 'covers', 'checked']
+
+class RankingSerializer(serializers.ModelSerializer):
+    list = serializers.CharField(source='list_name', read_only=True)
+
+    class Meta:
+        model = Ranking
+        fields = ['framework', 'list', 'year', 'rank', 'source_url']
 
 class CollegeOutcomeSerializer(serializers.ModelSerializer):
     class Meta:
@@ -22,39 +41,58 @@ class AlumniSerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'course_name', 'passout_year', 'hometown_city']
 
 class CollegeListSerializer(serializers.ModelSerializer):
-    nirf_rank = serializers.SerializerMethodField()  # temporary placeholder; Task 4 replaces it
+    streams = serializers.SlugRelatedField(many=True, read_only=True, slug_field="name")
+    nirf_rank = serializers.SerializerMethodField()
+    nirf_list = serializers.SerializerMethodField()
+    nirf_year = serializers.SerializerMethodField()
+    has_cutoffs = serializers.SerializerMethodField()
+
+    def _primary(self, obj, attr):
+        ranking = obj.primary_nirf_ranking()
+        return getattr(ranking, attr) if ranking else None
 
     def get_nirf_rank(self, obj):
-        return None
+        return self._primary(obj, 'rank')
 
-    class Meta:
-        model = College
-        fields = ['id', 'name', 'slug', 'city', 'state', 'ownership_type', 'nirf_rank']
+    def get_nirf_list(self, obj):
+        return self._primary(obj, 'list_name')
 
-class CollegeDetailSerializer(serializers.ModelSerializer):
-    courses = CourseSerializer(many=True, read_only=True)
-    outcome = CollegeOutcomeSerializer(read_only=True)
-    related_colleges = serializers.SerializerMethodField()  # <--- NEW FIELD
-    nirf_rank = serializers.SerializerMethodField()  # temporary placeholder; Task 4 replaces it
-    cutoff_rank = serializers.SerializerMethodField()  # always null
+    def get_nirf_year(self, obj):
+        return self._primary(obj, 'year')
+
+    def get_has_cutoffs(self, obj):
+        annotated = getattr(obj, 'has_cutoffs', None)
+        return annotated if annotated is not None else obj.cutoffs.exists()
 
     class Meta:
         model = College
         fields = [
-            'id', 'name', 'slug', 'city', 'state', 'ownership_type', 
-            'nirf_rank', 'cutoff_rank', 'estd_year', 'courses', 'outcome',
-            'related_colleges'  # <--- Added here
+            'id', 'name', 'slug', 'city', 'state', 'ownership_type', 'institution_type',
+            'estd_year', 'streams', 'nirf_rank', 'nirf_list', 'nirf_year', 'has_cutoffs',
         ]
 
-    def get_nirf_rank(self, obj):
-        return None
+class CollegeDetailSerializer(CollegeListSerializer):
+    courses = CourseSerializer(many=True, read_only=True)
+    outcome = CollegeOutcomeSerializer(read_only=True)
+    sources = CollegeSourceSerializer(many=True, read_only=True)
+    rankings = RankingSerializer(many=True, read_only=True)
+    related_colleges = serializers.SerializerMethodField()
+    cutoff_rank = serializers.SerializerMethodField()  # always null
+
+    class Meta(CollegeListSerializer.Meta):
+        fields = CollegeListSerializer.Meta.fields + [
+            'website', 'description', 'sources', 'rankings', 'cutoff_rank',
+            'courses', 'outcome', 'related_colleges',
+        ]
 
     def get_cutoff_rank(self, obj):
         return None
 
     def get_related_colleges(self, obj):
         # Find 3 other colleges in the same state
-        related = College.objects.filter(state=obj.state).exclude(id=obj.id)[:3]
+        related = ranked_colleges(
+            College.objects.filter(state=obj.state).exclude(id=obj.id).prefetch_related('rankings', 'streams')
+        )[:3]
         return CollegeListSerializer(related, many=True).data
 
 class LeadSerializer(serializers.ModelSerializer):

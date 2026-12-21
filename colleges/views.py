@@ -1,9 +1,12 @@
 from rest_framework import viewsets
+from rest_framework.decorators import action
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from django.db.models import Q
+from django.db.models import Q, Prefetch
+from .choices import GENDER_POOLS, QUOTAS, SEAT_TYPES
 from .models import College
-from .models import College, Lead, Scholarship, Alumni
+from .models import College, Course, Lead, Scholarship, Alumni
+from .queries import ranked_colleges
 from .serializers import (
     CollegeListSerializer, 
     CollegeDetailSerializer, 
@@ -33,10 +36,63 @@ class CollegeViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = College.objects.all()
     lookup_field = 'slug'
 
+    def get_queryset(self):
+        queryset = ranked_colleges(College.objects.prefetch_related('rankings', 'streams'))
+        if self.action == 'retrieve':
+            queryset = queryset.prefetch_related(
+                'sources',
+                Prefetch('courses', queryset=Course.objects.prefetch_related('exams_accepted')),
+            )
+        return queryset
+
     def get_serializer_class(self):
         if self.action == 'retrieve':
             return CollegeDetailSerializer
         return CollegeListSerializer
+
+    @action(detail=True, url_path='cutoffs')
+    def cutoffs(self, request, slug=None):
+        college = self.get_object()
+        params = request.query_params
+        filters = {}
+        for name, allowed in (('quota', QUOTAS), ('seat_type', SEAT_TYPES), ('gender_pool', GENDER_POOLS)):
+            value = params.get(name)
+            if value is None:
+                continue
+            if value not in allowed:
+                return Response({'detail': f'Unknown {name}: {value}'}, status=400)
+            filters[name] = value
+        for name in ('year', 'round'):
+            value = params.get(name)
+            if value is None:
+                continue
+            try:
+                filters[name] = int(value)
+            except ValueError:
+                return Response({'detail': f'{name} must be an integer'}, status=400)
+
+        rows = (
+            college.cutoffs.filter(**filters)
+            .select_related('course', 'exam')
+            .order_by('course__name', 'quota', 'seat_type', 'gender_pool')
+        )
+        return Response([
+            {
+                'course': row.course.name if row.course else None,
+                'exam': row.exam.short_name,
+                'counselling': row.counselling,
+                'year': row.year,
+                'round': row.round,
+                'quota': row.quota,
+                'seat_type': row.seat_type,
+                'gender_pool': row.gender_pool,
+                'opening_rank': row.opening_rank,
+                'closing_rank': row.closing_rank,
+                'preparatory': row.preparatory,
+                'source_url': row.source_url,
+            }
+            for row in rows
+        ])
 
 class LeadViewSet(viewsets.ModelViewSet):
     queryset = Lead.objects.all()
@@ -95,11 +151,19 @@ class VoiceCounselorView(APIView):
 
             if detected_state:
                 # Find colleges in that state
-                colleges = College.objects.filter(state__iexact=detected_state)[:3]
-                if colleges.exists():
-                    response_text = f"Mujhe {detected_state} mein ye {colleges.count()} colleges mile hain. Sabse top par {colleges[0].name} hai."
+                colleges = list(ranked_colleges(
+                    College.objects.filter(state__iexact=detected_state).prefetch_related('rankings')
+                )[:3])
+                if colleges:
+                    response_text = f"Mujhe {detected_state} mein ye {len(colleges)} colleges mile hain. Sabse top par {colleges[0].name} hai."
                     # Serialize data for the "Visual Card"
-                    results = [{"name": c.name, "city": c.city, "slug": c.slug, "rank": None} for c in colleges]
+                    results = [
+                        {
+                            "name": c.name, "city": c.city, "slug": c.slug,
+                            "rank": c.primary_nirf_ranking().rank if c.primary_nirf_ranking() else None,
+                        }
+                        for c in colleges
+                    ]
                 else:
                     response_text = f"Maaf kijiye, mujhe {detected_state} mein abhi koi college nahi mila."
             else:
