@@ -326,7 +326,7 @@ def _validate_courses(rows, ctx, errors):
             "fee_period": c.choice("fee_period", FEE_PERIODS, required=bool(row["fee_amount"])),
             "fee_academic_year": c.academic_year("fee_academic_year"),
             "fee_source_url": c.url("fee_source_url"),
-            "source_url": c.url("source_url"),
+            "source_url": c.url("source_url", required=True),
             "checked": c.day("checked"),
         }
         if row["fee_amount"]:
@@ -337,10 +337,6 @@ def _validate_courses(rows, ctx, errors):
             values["fee_checked"] = values["checked"]
         else:
             values["fee_checked"] = None
-        if not row["source_url"]:
-            for name_ in ("seats", "eligibility", "duration_years"):
-                if row[name_]:
-                    c.fail(f"source_url is required when {name_} is set")
         exams = _split(row["exams"])
         for exam in exams:
             if exam not in ctx.exam_names:
@@ -418,20 +414,41 @@ def _validate(data_dir, report):
 
 # --- writing ---------------------------------------------------------------
 
-def _fill(obj, record_key, values, report, kind):
-    """Fill empty fields of obj from values; report differing non-empty ones. Returns changed field names."""
+FEE_GROUP = frozenset({"fee_amount", "fee_period", "fee_academic_year", "fee_source_url", "fee_checked"})
+DETAILS_GROUP = frozenset({"duration_years", "seats", "seats_academic_year", "eligibility", "source_url", "checked"})
+
+
+def _empty(value):
+    return value is None or value == ""
+
+
+def _conflicting(obj, values):
+    """Names of fields where both the database and the file hold different non-empty values."""
+    return {name for name, new in values.items()
+            if not _empty(new) and not _empty(getattr(obj, name)) and getattr(obj, name) != new}
+
+
+def _fill(obj, record_key, values, report, kind, groups=(), blocked=()):
+    """Fill empty fields of obj from values and report differing non-empty ones.
+
+    A field in a group is filled only if no field of that group conflicts, so a
+    value is never given the source of a different value. Returns (changed, conflicted).
+    """
+    conflicted = _conflicting(obj, values)
+    for name in values:
+        if name in conflicted:
+            report.conflicts.append(Conflict(record_key, name, str(getattr(obj, name)), str(values[name])))
+    skip = set(blocked) | conflicted
+    for group in groups:
+        if conflicted & group:
+            skip |= group
     changed = set()
     for name, new in values.items():
-        if new is None or new == "":
-            continue
-        old = getattr(obj, name)
-        if old is None or old == "":
+        if name not in skip and not _empty(new) and _empty(getattr(obj, name)):
             setattr(obj, name, new)
             changed.add(name)
             report.filled[kind] += 1
-        elif old != new:
-            report.conflicts.append(Conflict(record_key, name, str(old), str(new)))
-    return changed
+    return changed, conflicted
 
 
 def _save(model, new_objects, dirty, report, kind):
@@ -452,13 +469,17 @@ def _add_links(through, left, right, wanted, existing):
 
 def _write_colleges(records, report):
     existing = {c.slug: c for c in College.objects.all()}
-    new, dirty = [], {}
+    new, dirty, conflicted_fields = [], {}, {}
     for rec in records:
         college = existing.get(rec["slug"])
         if college is None:
             new.append(College(slug=rec["slug"], **rec["values"]))
         else:
-            changed = _fill(college, f"college:{rec['slug']}", rec["values"], report, "college")
+            # A description built from the file's facts must not sit next to different database facts.
+            clash = _conflicting(college, rec["values"]) & set(COVERABLE_FIELDS)
+            blocked = {"description"} if clash else ()
+            changed, _ = _fill(college, f"college:{rec['slug']}", rec["values"], report, "college", blocked=blocked)
+            conflicted_fields[rec["slug"]] = clash
             if changed:
                 dirty[college] = changed
     _save(College, new, dirty, report, "college")
@@ -473,21 +494,23 @@ def _write_colleges(records, report):
         if rec["slug"] in existing:
             report.filled["college"] += added
         linked.update(wanted)
-    return colleges
+    return colleges, conflicted_fields
 
 
-def _write_sources(records, colleges, report):
+def _write_sources(records, colleges, conflicted_fields, report):
     existing = {(s.college.slug, s.url): s for s in CollegeSource.objects.select_related("college")}
     new, dirty = [], {}
     for rec in records:
         source = existing.get((rec["slug"], rec["url"]))
+        # A source never covers a field whose database value the file contradicts.
+        covers = [name for name in rec["covers"] if name not in conflicted_fields.get(rec["slug"], ())]
         if source is None:
             new.append(CollegeSource(college=colleges[rec["slug"]], url=rec["url"], title=rec["title"],
-                                     covers=rec["covers"], checked=rec["checked"]))
+                                     covers=covers, checked=rec["checked"]))
             continue
         key = f"source:{rec['slug']}:{rec['url']}"
-        changed = _fill(source, key, {"title": rec["title"], "checked": rec["checked"]}, report, "source")
-        extra = [name for name in rec["covers"] if name not in source.covers]
+        changed, _ = _fill(source, key, {"title": rec["title"], "checked": rec["checked"]}, report, "source")
+        extra = [name for name in covers if name not in source.covers]
         if extra:
             source.covers = source.covers + extra
             changed.add("covers")
@@ -508,7 +531,7 @@ def _write_rankings(records, colleges, report):
             new.append(Ranking(college=colleges[rec["slug"]], framework=rec["framework"],
                                list_name=rec["list_name"], year=rec["year"], **rec["values"]))
             continue
-        changed = _fill(ranking, "ranking:" + ":".join(map(str, key)), rec["values"], report, "ranking")
+        changed, _ = _fill(ranking, "ranking:" + ":".join(map(str, key)), rec["values"], report, "ranking")
         if changed:
             dirty[ranking] = changed
     _save(Ranking, new, dirty, report, "ranking")
@@ -516,13 +539,16 @@ def _write_rankings(records, colleges, report):
 
 def _write_courses(records, colleges, report):
     existing = {(c.college.slug, c.name): c for c in Course.objects.select_related("college")}
-    new, dirty = [], {}
+    new, dirty, details_conflict = [], {}, set()
     for rec in records:
         course = existing.get((rec["slug"], rec["name"]))
         if course is None:
             new.append(Course(college=colleges[rec["slug"]], name=rec["name"], **rec["values"]))
         else:
-            changed = _fill(course, f"course:{rec['slug']}:{rec['name']}", rec["values"], report, "course")
+            changed, conflicted = _fill(course, f"course:{rec['slug']}:{rec['name']}", rec["values"], report,
+                                        "course", groups=(FEE_GROUP, DETAILS_GROUP))
+            if conflicted & DETAILS_GROUP:
+                details_conflict.add((rec["slug"], rec["name"]))
             if changed:
                 dirty[course] = changed
     _save(Course, new, dirty, report, "course")
@@ -533,6 +559,8 @@ def _write_courses(records, colleges, report):
     linked = set(through.objects.values_list("course_id", "exam_id"))
     for rec in records:
         course = courses[(rec["slug"], rec["name"])]
+        if (rec["slug"], rec["name"]) in details_conflict:
+            continue
         wanted = [(course.id, exams[name]) for name in rec["exams"]]
         added = _add_links(through, "course_id", "exam_id", wanted, linked)
         if (rec["slug"], rec["name"]) in existing:
@@ -563,7 +591,7 @@ def _write_cutoffs(records, colleges, courses, report):
                               exam=exams[rec["exam"]], **rec["values"]))
             continue
         record_key = "cutoff:" + ":".join(map(str, key))
-        changed = _fill(cutoff, record_key, rec["values"], report, "cutoff")
+        changed, _ = _fill(cutoff, record_key, rec["values"], report, "cutoff")
         if cutoff.exam.short_name != rec["exam"]:
             report.conflicts.append(Conflict(record_key, "exam", cutoff.exam.short_name, rec["exam"]))
         if changed:
@@ -578,8 +606,8 @@ def load_college_data(data_dir, *, dry_run=False):
     if report.errors:
         return report
     with transaction.atomic():
-        colleges = _write_colleges(records["colleges"], report)
-        _write_sources(records["sources"], colleges, report)
+        colleges, conflicted_fields = _write_colleges(records["colleges"], report)
+        _write_sources(records["sources"], colleges, conflicted_fields, report)
         _write_rankings(records["rankings"], colleges, report)
         courses = _write_courses(records["courses"], colleges, report)
         _write_cutoffs(records["cutoffs"], colleges, courses, report)

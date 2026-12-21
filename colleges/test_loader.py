@@ -7,8 +7,8 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from .loader import Conflict, load_college_data
-from .models import College, Cutoff, Ranking, Stream
-from .testing import make_college, valid_dataset, write_dataset
+from .models import College, CollegeSource, Course, Cutoff, Ranking, Stream
+from .testing import make_college, make_course, valid_dataset, write_dataset
 
 
 class LoaderTests(TestCase):
@@ -123,3 +123,34 @@ class LoaderTests(TestCase):
         self.load(valid_dataset())
         dataset = valid_dataset(); dataset["sources.csv"] = []
         self.assertEqual(self.load(dataset).errors, [])
+
+    COURSE = "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+
+    def test_fee_group_not_filled_when_fee_amount_conflicts(self):
+        make_course(make_college(), name=self.COURSE, fee_amount=200000)
+        report = self.load(valid_dataset())
+        course = Course.objects.get()
+        self.assertEqual((course.fee_amount, course.fee_period, course.fee_academic_year,
+                          course.fee_source_url, course.fee_checked), (200000, "", "", "", None))
+        self.assertIn("fee_amount", [c.field for c in report.conflicts])
+
+    def test_details_group_not_filled_when_seats_conflict(self):
+        make_course(make_college(), name=self.COURSE, seats=60)
+        dataset = valid_dataset(); dataset["courses.csv"][0]["seats"] = "120"
+        report = self.load(dataset)
+        course = Course.objects.get()
+        self.assertEqual((course.seats, course.source_url), (60, ""))
+        self.assertEqual(course.exams_accepted.count(), 0)
+        self.assertIn("seats", [c.field for c in report.conflicts])
+
+    def test_conflicted_field_not_added_to_covers(self):
+        make_college(estd_year=1991)
+        report = self.load(valid_dataset())
+        covered = {name for source in CollegeSource.objects.all() for name in source.covers}
+        self.assertNotIn("estd_year", covered)
+        self.assertIn("estd_year", [c.field for c in report.conflicts])
+        self.assertEqual(College.objects.get().description, "")
+
+    def test_course_row_without_source_is_rejected(self):
+        dataset = valid_dataset(); dataset["courses.csv"][0]["source_url"] = ""
+        self.assertTrue(self.errors_mention(dataset, "source_url"))
