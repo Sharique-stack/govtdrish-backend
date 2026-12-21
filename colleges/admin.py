@@ -12,7 +12,7 @@ class CourseInline(admin.TabularInline):
 
 @admin.register(College)
 class CollegeAdmin(admin.ModelAdmin):
-    list_display = ('name', 'city', 'state', 'nirf_rank', 'ownership_type')
+    list_display = ('name', 'city', 'state', 'ownership_type')
     search_fields = ('name', 'city')
     prepopulated_fields = {'slug': ('name',)}
     inlines = [CourseInline]

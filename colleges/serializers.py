@@ -2,6 +2,11 @@ from rest_framework import serializers
 from .models import College, Course, Lead, Scholarship, CollegeOutcome, Alumni
 
 class CourseSerializer(serializers.ModelSerializer):
+    total_fees = serializers.SerializerMethodField()  # temporary placeholder; Task 4 replaces it
+
+    def get_total_fees(self, obj):
+        return None
+
     class Meta:
         model = Course
         fields = ['id', 'name', 'seats', 'total_fees', 'eligibility']
@@ -17,6 +22,11 @@ class AlumniSerializer(serializers.ModelSerializer):
         fields = ['id', 'name', 'course_name', 'passout_year', 'hometown_city']
 
 class CollegeListSerializer(serializers.ModelSerializer):
+    nirf_rank = serializers.SerializerMethodField()  # temporary placeholder; Task 4 replaces it
+
+    def get_nirf_rank(self, obj):
+        return None
+
     class Meta:
         model = College
         fields = ['id', 'name', 'slug', 'city', 'state', 'ownership_type', 'nirf_rank']
@@ -25,6 +35,8 @@ class CollegeDetailSerializer(serializers.ModelSerializer):
     courses = CourseSerializer(many=True, read_only=True)
     outcome = CollegeOutcomeSerializer(read_only=True)
     related_colleges = serializers.SerializerMethodField()  # <--- NEW FIELD
+    nirf_rank = serializers.SerializerMethodField()  # temporary placeholder; Task 4 replaces it
+    cutoff_rank = serializers.SerializerMethodField()  # always null
 
     class Meta:
         model = College
@@ -33,6 +45,12 @@ class CollegeDetailSerializer(serializers.ModelSerializer):
             'nirf_rank', 'cutoff_rank', 'estd_year', 'courses', 'outcome',
             'related_colleges'  # <--- Added here
         ]
+
+    def get_nirf_rank(self, obj):
+        return None
+
+    def get_cutoff_rank(self, obj):
+        return None
 
     def get_related_colleges(self, obj):
         # Find 3 other colleges in the same state

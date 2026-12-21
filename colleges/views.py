@@ -99,7 +99,7 @@ class VoiceCounselorView(APIView):
                 if colleges.exists():
                     response_text = f"Mujhe {detected_state} mein ye {colleges.count()} colleges mile hain. Sabse top par {colleges[0].name} hai."
                     # Serialize data for the "Visual Card"
-                    results = [{"name": c.name, "city": c.city, "slug": c.slug, "rank": c.nirf_rank} for c in colleges]
+                    results = [{"name": c.name, "city": c.city, "slug": c.slug, "rank": None} for c in colleges]
                 else:
                     response_text = f"Maaf kijiye, mujhe {detected_state} mein abhi koi college nahi mila."
             else:
