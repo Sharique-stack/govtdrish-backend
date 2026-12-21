@@ -357,7 +357,7 @@ def _validate_cutoffs(rows, ctx, errors):
         slug = c.slug()
         if slug not in ctx.file_slugs | ctx.db_slugs:
             c.fail(f"slug {slug!r} is not in colleges.csv or the database")
-        course_name = c.text("course_name", max_length=200)
+        course_name = c.text("course_name", max_length=200, required=True)
         if course_name and (slug, course_name) not in ctx.file_courses | ctx.db_courses:
             c.fail(f"course {course_name!r} is not in courses.csv or the database for {slug!r}")
         counselling = c.choice("counselling", COUNSELLINGS, required=True)
@@ -556,7 +556,7 @@ def _write_cutoffs(records, colleges, courses, report):
         key = key_of(rec["slug"], rec["course_name"], rec)
         cutoff = existing.get(key)
         if cutoff is None:
-            course = courses[(rec["slug"], rec["course_name"])] if rec["course_name"] else None
+            course = courses[(rec["slug"], rec["course_name"])]
             new.append(Cutoff(college=colleges[rec["slug"]], course=course, counselling=rec["counselling"],
                               year=rec["year"], round=rec["round"], quota=rec["quota"],
                               seat_type=rec["seat_type"], gender_pool=rec["gender_pool"],

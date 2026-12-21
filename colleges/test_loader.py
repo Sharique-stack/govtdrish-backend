@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -6,7 +7,7 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from .loader import Conflict, load_college_data
-from .models import College, Stream
+from .models import College, Cutoff, Ranking, Stream
 from .testing import make_college, valid_dataset, write_dataset
 
 
@@ -78,7 +79,8 @@ class LoaderTests(TestCase):
     def test_command_raises_when_files_have_errors(self):
         dataset = valid_dataset(); dataset["colleges.csv"][0]["ownership_type"] = "Public"
         with TemporaryDirectory() as tmp, self.assertRaises(CommandError):
-            call_command("load_college_data", "--data-dir", str(write_dataset(Path(tmp), dataset)))
+            call_command("load_college_data", "--data-dir", str(write_dataset(Path(tmp), dataset)),
+                         stdout=StringIO(), stderr=StringIO())
 
     def test_excel_saved_csv_loads_like_a_clean_one(self):                     # Review Focus 1
         dataset = valid_dataset(); dataset["colleges.csv"][0]["streams"] = " Engineering | Science "
@@ -96,3 +98,28 @@ class LoaderTests(TestCase):
         make_college(slug="added-in-admin", name="Added In Admin College", website="https://added.ac.in")
         self.load(valid_dataset())
         self.assertEqual(College.objects.get(slug="added-in-admin").website, "https://added.ac.in")
+
+    def test_cutoff_without_course_name_is_rejected(self):
+        dataset = valid_dataset(); dataset["cutoffs.csv"][0]["course_name"] = ""
+        self.assertTrue(self.errors_mention(dataset, "course_name"))
+
+    def test_ranking_conflict_is_reported_not_overwritten(self):
+        self.load(valid_dataset())
+        dataset = valid_dataset(); dataset["rankings.csv"][0]["rank"] = "15"
+        report = self.load(dataset)
+        self.assertEqual(Ranking.objects.get().rank, 12)
+        self.assertIn(Conflict("ranking:test-institute:NIRF:Engineering:2025", "rank", "12", "15"), report.conflicts)
+
+    def test_cutoff_conflict_is_reported_not_overwritten(self):
+        self.load(valid_dataset())
+        dataset = valid_dataset(); dataset["cutoffs.csv"][0]["closing_rank"] = "7600"
+        report = self.load(dataset)
+        self.assertEqual(Cutoff.objects.get().closing_rank, 7480)
+        record = ("cutoff:test-institute:Computer Science and Engineering (4 Years, Bachelor of Technology)"
+                  ":JoSAA:2025:6:OS:OPEN:Gender-Neutral")
+        self.assertIn(Conflict(record, "closing_rank", "7480", "7600"), report.conflicts)
+
+    def test_source_already_in_database_covers_fields(self):
+        self.load(valid_dataset())
+        dataset = valid_dataset(); dataset["sources.csv"] = []
+        self.assertEqual(self.load(dataset).errors, [])
