@@ -97,7 +97,7 @@ def fetch_orcr(session, year):
 
 def parse_orcr(html, rnd, types):
     grid = BeautifulSoup(html, "html.parser").find("table", id="ctl00_ContentPlaceHolder1_GridView1")
-    rows = []
+    rows, skipped = [], 0
     for tr in grid.find_all("tr")[1:]:
         c = [clean(td.get_text(" ")) for td in tr.find_all("td")]
         if not any(c):
@@ -105,15 +105,12 @@ def parse_orcr(html, rnd, types):
         if len(c) != 7:
             raise ValueError(f"unexpected ORCR row: {c}")
         inst, prog, quota, seat, gender, op, cl = c
-        o, op_prep = parsing.parse_rank(op)
-        k, cl_prep = parsing.parse_rank(cl)
-        rows.append({
-            "institute": inst, "institute_type": types.get(inst, ""), "program": prog,
-            "quota": quota, "seat_type": seat, "gender_pool": parsing.normalize_gender(gender),
-            "opening_rank": o, "closing_rank": k,
-            "preparatory": "true" if (op_prep or cl_prep) else "false", "round": rnd,
-        })
-    return rows
+        row = parsing.build_orcr_row(inst, types.get(inst, ""), prog, quota, seat, gender, op, cl, rnd)
+        if row is None:
+            skipped += 1
+        else:
+            rows.append(row)
+    return rows, skipped
 
 
 def fetch_seats(session):
@@ -159,9 +156,9 @@ def main():
     html, rnd, types = fetch_orcr(session, a.year)
     path = parsing.save_html("josaa", f"orcr-{a.year}-round{rnd}", html)
     print("saved", path)
-    rows = parse_orcr(html, rnd, types)
+    rows, skipped = parse_orcr(html, rnd, types)
     cols = ["institute", "institute_type", "program", "quota", "seat_type", "gender_pool",
-            "opening_rank", "closing_rank", "preparatory", "round"]
+            "opening_rank", "closing_rank", "preparatory", "round", "match_key"]
     with open(out / "josaa_orcr.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, cols)
         w.writeheader()
@@ -180,9 +177,23 @@ def main():
     seats, heading = parse_seats(shtml)
     with open(out / "josaa_seats.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["institute", "program", "seats"])
+        w.writerow(["institute", "program", "seats", "match_key"])
         for (i, p), n in sorted(seats.items()):
-            w.writerow([i, p, n])
+            w.writerow([i, p, n, parsing.match_key(i, p)])
+    print(f"mixed preparatory rows skipped: {skipped}")
+    orcr_keys = {r["match_key"]: (r["institute"], r["program"]) for r in rows}
+    seat_keys = {parsing.match_key(i, p): (i, p) for i, p in seats}
+    no_seat = sorted(set(orcr_keys) - set(seat_keys))
+    no_orcr = sorted(set(seat_keys) - set(orcr_keys))
+    print(f"match keys: {len(orcr_keys)} ORCR, {len(seat_keys)} seat, {len(set(orcr_keys) & set(seat_keys))} in both; "
+          f"ORCR without seat row: {len(no_seat)}; seat row without ORCR: {len(no_orcr)}")
+    with open(out / "josaa_unmatched.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["side", "institute", "program"])
+        for k in no_seat:
+            w.writerow(["orcr_only", *orcr_keys[k]])
+        for k in no_orcr:
+            w.writerow(["seats_only", *seat_keys[k]])
     print(f"seat matrix ({heading}): {len(seats)} institute-program rows, {sum(seats.values())} seats")
 
 

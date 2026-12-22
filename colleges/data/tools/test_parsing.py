@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from parsing import (  # noqa: E402
-    academic_year, normalize_gender, normalize_name, parse_duration_years, parse_rank,
+    academic_year, build_orcr_row, normalize_gender, normalize_program, normalize_name, parse_duration_years, parse_rank,
 )
 
 
@@ -26,6 +26,25 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(normalize_name("NIT Patna"), normalize_name("National Institute of Technology, Patna"))
 
     def test_academic_year(self): self.assertEqual(academic_year(2025), "2025-26")
+
+    def test_programme_spelling_drift_gives_one_key(self):
+        self.assertEqual(normalize_program("Electro & Communication  Engineering (4 Years, B.Tech)"),
+                         normalize_program("electro and communication engineering (4 years, b tech)"))
+
+    def _row(self, o, c):
+        return build_orcr_row("Indian Institute  of Technology Bombay", "IIT", "CSE (4 Years)", "AI", "OPEN",
+                              "Gender-Neutral", o, c, "6")
+
+    def test_mixed_preparatory_pair_is_skipped(self): self.assertIsNone(self._row("80", "30P"))
+
+    def test_both_preparatory_is_flagged(self):
+        r = self._row("30P", "80P")
+        self.assertEqual((r["opening_rank"], r["closing_rank"], r["preparatory"]), (30, 80, "true"))
+
+    def test_plain_pair_is_not_preparatory(self): self.assertEqual(self._row("1", "5")["preparatory"], "false")
+
+    def test_opening_above_closing_raises(self):
+        with self.assertRaises(ValueError): self._row("80", "30")
 
 
 if __name__ == "__main__":

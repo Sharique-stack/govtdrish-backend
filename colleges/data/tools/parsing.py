@@ -52,6 +52,37 @@ def normalize_name(name):
     return s
 
 
+def normalize_program(program):
+    """Matching key for a programme name: lowercase, '&' -> 'and', no punctuation, single spaces."""
+    s = str(program).lower().replace("&", " and ")
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def match_key(institute, program):
+    return f"{normalize_name(institute)}|{normalize_program(program)}"
+
+
+def build_orcr_row(institute, institute_type, program, quota, seat_type, gender, opening, closing, rnd):
+    """Turn one JoSAA grid row into a CSV row, or None if it mixes preparatory and plain ranks.
+
+    Plain and "P" (preparatory) ranks come from different lists, so a pair that mixes them
+    is not a range and is skipped. An emitted row must have opening <= closing.
+    """
+    o, o_prep = parse_rank(opening)
+    c, c_prep = parse_rank(closing)
+    if o_prep != c_prep:
+        return None
+    if o > c:
+        raise ValueError(f"opening rank {o} is above closing rank {c}: {institute} / {program} / {seat_type}")
+    return {
+        "institute": institute, "institute_type": institute_type, "program": program,
+        "quota": quota, "seat_type": seat_type, "gender_pool": normalize_gender(gender),
+        "opening_rank": o, "closing_rank": c, "preparatory": "true" if o_prep else "false", "round": rnd,
+        "match_key": match_key(institute, program),
+    }
+
+
 def academic_year(year):
     return f"{year}-{str(year + 1)[-2:]}"
 
