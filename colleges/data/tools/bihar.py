@@ -16,6 +16,7 @@ import csv
 import json
 import re
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -66,12 +67,27 @@ def eng_city(name):
     m = re.match(r"(?i)^(?:GOVT\.?\s+)?ENGG\.?\s*COLLEGE(?:\s+OF)?\s+(.+)$", n)
     if m:
         return m.group(1).strip().title()
-    m = re.match(r"(?i)^(.+?)\s+COLLEGE$", n)
+    m = re.match(r"(?i)^(.+?)\s+COLLEGE(?:\s+OF\s+ENGG\.?)?$", n)
     if m:
         return m.group(1).strip().title()
     if "." in n:
         return re.split(r"[.\s]+", n)[-1].title()
     return ""
+
+
+def institution_name(total_name, block_lines):
+    """The institution's name, given its "Total" line's name and the branch rows above that line.
+
+    Some total lines shorten the name ("PURNEA COLLEGE" for "PURNEA COLLEGE OF ENGG."), so the
+    branch rows' name wins when it extends the total line's. Other differences between the two
+    are typos or line wraps in the branch rows, and the total line's spelling is kept.
+    """
+    names = Counter(m[1] for line in block_lines if (m := re.match(r"^(.+?)\s+GOVT\.\s", line)))
+    if names:
+        branch = clean(names.most_common(1)[0][0])
+        if branch.startswith(total_name + " "):
+            return branch
+    return total_name
 
 
 def parse_engineering(path):
@@ -86,7 +102,7 @@ def parse_engineering(path):
     institute) are left out because the source does not say who owns them.
     """
     pat = re.compile(r"^(?P<sl>\d{1,2})\s+(?P<name>.+?)\s*(?:Total|TOTAL)?\.?\s+(?P<n>\d+)\s+(?P<open>\d+)\s+(?P<fem>\d+)\s")
-    rows, prev, grand = [], "", None
+    rows, prev, grand, block = [], "", None, []
     for line in pdf_lines(path, pages=range(1, 12)):
         m = pat.match(line)
         if m and int(m["open"]) * 3 == int(m["n"]) * 2 and int(m["fem"]) * 3 == int(m["n"]):
@@ -94,11 +110,13 @@ def parse_engineering(path):
             if re.search(r"(?i)^ENGG\s*COLLEGE", name) and prev and not re.search(r"\d", prev):
                 name = clean(prev + " " + name)  # the name wrapped onto the line above
             name = re.sub(r"(?i)\s*Total\.?$", "", name).strip(" .")
+            name, block = institution_name(name, block), []
             rows.append({"sl": int(m["sl"]), "name": name, "seats": int(m["n"])})
         g = re.match(r"^Total\s+(\d+)\s", line)
         if g and not grand:
             grand = int(g[1])
         prev = line
+        block.append(line)
     # CIPET is on its own page, with no serial number on its total line
     for line in pdf_lines(path, pages=[12]):
         c = re.match(r"^(?P<name>CIPET:.+?)\s+TOTAL\s+(?P<n>\d+)\s", line)

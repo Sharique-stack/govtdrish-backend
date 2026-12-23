@@ -189,6 +189,10 @@ def add_bihar(colleges, engineering, medical):
                                            (medical, "Medical college", "Medical")):
         for row in rows:
             url = row["source_url"]
+            # The UGMAC matrix supplies only Patna Dental College; the batch's scope is government
+            # medical colleges, and a dental college must not be described as one.
+            if "UGMAC" in url:
+                continue
             if not row["ownership_as_listed"].lower().startswith("gov"):
                 raise SystemExit(f"unexpected ownership {row['ownership_as_listed']!r} for {row['name']!r}")
             college = colleges.add("bihar", row["name"], url, city=row["city"])
@@ -324,7 +328,6 @@ def main():
     titles = dict(TITLES)
     for marker, source, pattern, title in (
         ("UGEAC", "bihar", "UGEAC", "BCECEB UGEAC 2026 seat matrix"),
-        ("UGMAC", "bihar", "UGMAC", "BCECEB UGMAC 2026 seat matrix (round 1)"),
         ("nmc.org.in", "bihar", "nmc-mbbs", "NMC list of colleges teaching MBBS"),
     ):
         for college in colleges.by_slug.values():
