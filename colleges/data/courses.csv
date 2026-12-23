@@ -1,1 +1,621 @@
 slug,course_name,duration_years,seats,seats_academic_year,eligibility,exams,fee_amount,fee_period,fee_academic_year,fee_source_url,source_url,checked
+iiest-shibpur,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,51,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Applied Geology (5 Years, Integrated Master of Science)",5,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Architecture (5 Years, Bachelor of Architecture)",5,24,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Chemistry (5 Years, Integrated Master of Science)",5,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Civil Engineering (4 Years, Bachelor of Technology)",4,155,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Electronics and Telecommunication Engineering (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Information Technology (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Metallurgy and Materials Engineering (4 Years, Bachelor of Technology)",4,51,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Mining Engineering (4 Years, Bachelor of Technology)",4,51,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iiest-shibpur,"Physics (5 Years, Integrated Master of Science)",5,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,56,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",4,44,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Electrical Engineering (4 Years, Bachelor of Technology)",4,56,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,44,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Materials Science and Metallurgical Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,56,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhilai,"Mechatronics Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Architecture (5 Years, Bachelor of Architecture)",5,26,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Biochemical Engineering (4 Years, Bachelor of Technology)",4,25,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Biomedical Engineering (4 Years, Bachelor of Technology)",4,21,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Ceramic Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Chemical Engineering (4 Years, Bachelor of Technology)",4,170,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Civil Engineering (4 Years, Bachelor of Technology)",4,150,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,145,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Electrical Engineering (4 Years, Bachelor of Technology)",4,143,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Electronics Engineering (4 Years, Bachelor of Technology)",4,145,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Engineering Physics (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Industrial Chemistry (4 Years, Bachelor of Technology)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Materials Science and Technology (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,65,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,178,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Metallurgical Engineering (4 Years, Bachelor of Technology)",4,106,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Mining Engineering (4 Years, Bachelor of Technology)",4,112,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhu-varanasi,"Pharmaceutical Engineering & Technology (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Civil Engineering (4 Years, Bachelor of Technology)",4,105,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,82,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Electrical Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,54,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Engineering Physics (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,105,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bhubaneswar,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,35,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,66,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Applied Geophysics (4 Years, Bachelor of Science)",4,25,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"BS in Mathematics (4 Years, Bachelor of Science)",4,18,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Chemical Engineering (4 Years, Bachelor of Technology)",4,113,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Chemistry (4 Years, Bachelor of Science)",4,35,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Civil Engineering (4 Years, Bachelor of Technology)",4,130,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,170,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Economics (4 Years, Bachelor of Science)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Electrical Engineering (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Electrical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,80,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Energy Engineering (4 Years, Bachelor of Technology)",4,41,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Engineering Physics (4 Years, Bachelor of Technology)",4,52,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Environmental Science and Engineering (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Industrial Engineering and Operations Research (4 Years, Bachelor of Technology)",4,36,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,169,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-bombay,"Metallurgical Engineering and Materials Science (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Abu Dhabi Campus - Chemical Engineering (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Abu Dhabi Campus - Computer Science and Engineering (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Abu Dhabi Campus - Electrical Engineering (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Abu Dhabi Campus - Energy Engineering (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Biotechnology and Biochemical Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Chemical Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Chemical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,46,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Chemistry (4 Years, Bachelor of Science)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Civil Engineering (4 Years, Bachelor of Technology)",4,110,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,99,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Computer Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Design (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Electrical Engineering (4 Years, Bachelor of Technology)",4,110,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Electrical Engineering (Power and Automation) (4 Years, Bachelor of Technology)",4,54,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Energy Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Engineering Physics (4 Years, Bachelor of Technology)",4,63,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Engineering and Computational Mechanics (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Materials Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,89,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Mathematics and Computing (5 Years, Bachelor and Master of Technology (Dual Degree))",5,33,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,85,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Production and Industrial Engineering (4 Years, Bachelor of Technology)",4,83,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-delhi,"Textile Technology (4 Years, Bachelor of Technology)",4,85,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Chemical and Biochemical Engineering (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Civil and Infrastructure Engineering (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,62,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,42,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Engineering Physics (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Interdisciplinary Sciences (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,,,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+iit-dharwad,"Major in Mathematics (4 Years, Bachelor of Science)",4,15,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Major in Physics (4 Years, Bachelor of Science)",4,15,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-dharwad,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,62,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Artificial Intelligence (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Chemical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Civil Engineering (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,48,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Electrical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Integrated Circuit Design & Technology (4 Years, Bachelor of Technology)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Materials Engineering (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-gandhinagar,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-goa,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,36,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-goa,"Electrical Engineering (4 Years, Bachelor of Technology)",4,36,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-goa,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-goa,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,36,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Biosciences and Bioengineering (4 Years, Bachelor of Technology)",4,69,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Chemical Engineering (4 Years, Bachelor of Technology)",4,82,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Chemical Science and Technology (4 Years, Bachelor of Technology)",4,56,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Civil Engineering (4 Years, Bachelor of Technology)",4,99,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,99,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Electronics and Electrical Engineering (4 Years, Bachelor of Technology)",4,52,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Energy Engineering (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Engineering Physics (4 Years, Bachelor of Technology)",4,61,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,68,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-guwahati,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,99,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Artificial Intelligence (4 Years, Bachelor of Technology)",4,44,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Biomedical Engineering (4 Years, Bachelor of Technology)",4,31,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Biotechnology and Bioinformatics (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Chemical Engineering (4 Years, Bachelor of Technology)",4,42,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Civil Engineering (4 Years, Bachelor of Technology)",4,54,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Computational Engineering (4 Years, Bachelor of Technology)",4,27,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Electrical Engineering (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Electrical Engineering (IC Design and Technology) (4 Years, Bachelor of Technology)",4,31,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Engineering Physics (4 Years, Bachelor of Technology)",4,34,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Engineering Science (4 Years, Bachelor of Technology)",4,38,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Industrial Chemistry (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Materials Science and Metallurgical Engineering (4 Years, Bachelor of Technology)",4,34,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,31,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-hyderabad,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Applied and Industrial Chemistry (4 Years, Bachelor of Science)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Biomedical Engineering and Data Science (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Chemical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Civil Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Electrical Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Engineering Physics (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Environmental Economics and Sustainable Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Metallurgical Engineering and Materials Science (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-indore,"Space Science and Engineering (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Applied Geology (5 Years, Integrated Master of Technology)",5,,,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+iit-ism-dhanbad,"Applied Geophysics (5 Years, Integrated Master of Technology)",5,,,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+iit-ism-dhanbad,"B.Tech Mining Engineering and MBA in Logistic and Supply Chain Management (IIM Mumbai) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,60,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Chemical Engineering (4 Years, Bachelor of Technology)",4,49,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Chemical Science (5 Years, Integrated Bachelor of Science-Master of Science)",5,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Civil Engineering (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,145,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Electrical Engineering (4 Years, Bachelor of Technology)",4,130,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,130,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Engineering Physics (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Environmental Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Geological Engineering (4 Years, Bachelor of Technology)",4,21,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Geophysical Technology (4 Years, Bachelor of Technology)",4,21,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,130,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Mineral and Metallurgical Engineering (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Mining Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Mining Machinery Engineering (4 Years, Bachelor of Technology)",4,47,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Petroleum Engineering (4 Years, Bachelor of Technology)",4,79,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ism-dhanbad,"Physical Science (5 Years, Integrated Bachelor of Science-Master of Science)",5,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Chemical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Civil Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Electrical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Engineering Physics (4 Years, Bachelor of Technology)",4,35,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Materials and Metallurgical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jammu,"Unified Engineering (4 Years, Bachelor of Technology)",4,45,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",4,72,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Bio Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Chemistry with Specialization (4 Years, Bachelor of Science)",4,,,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+iit-jodhpur,"Civil and Infrastructure Engineering (4 Years, Bachelor of Technology)",4,48,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,72,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,48,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Electronics Engineering (4 Years, Bachelor of Technology)",4,48,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Engineering Chemistry (4 Years, Bachelor of Science)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Engineering Physics (4 Years, Bachelor of Science)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Materials Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Mathematics and Computing (4 Years, Bachelor of Science)",4,32,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,72,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-jodhpur,"Physics with Specialization (4 Years, Bachelor of Science)",4,,,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+iit-kanpur,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,55,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Biological Sciences and Bioengineering (4 Years, Bachelor of Technology)",4,42,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,83,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Chemistry (4 Years, Bachelor of Science)",4,39,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Civil Engineering (4 Years, Bachelor of Technology)",4,118,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,103,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Earth Sciences (4 Years, Bachelor of Science)",4,34,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Economics (4 Years, Bachelor of Science)",4,41,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,153,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Intelligent Systems (4 Years, Bachelor of Technology)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Materials Science and Engineering (4 Years, Bachelor of Technology)",4,68,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Mathematics and Scientific Computing (4 Years, Bachelor of Science)",4,51,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,119,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Physics (4 Years, Bachelor of Science)",4,36,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kanpur,"Statistics and Data Science (4 Years, Bachelor of Science)",4,22,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,65,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Agricultural and Food Engineering (4 Years, Bachelor of Technology)",4,88,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Applied Geology (4 Years, Bachelor of Science)",4,52,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Architecture (5 Years, Bachelor of Architecture)",5,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Artificial Intelligence (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Biomedical Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Biotechnology and Biochemical Engineering (4 Years, Bachelor of Technology)",4,66,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,100,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Chemistry (4 Years, Bachelor of Science)",4,45,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Civil Engineering (4 Years, Bachelor of Technology)",4,104,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,118,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Economics (4 Years, Bachelor of Science)",4,59,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,96,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Electronics and Electrical Communication Engineering (4 Years, Bachelor of Technology)",4,127,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Exploration Geophysics (4 Years, Bachelor of Science)",4,45,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Industrial and Systems Engineering (4 Years, Bachelor of Technology)",4,63,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Instrumentation Engineering (4 Years, Bachelor of Technology)",4,41,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Manufacturing Science and Engineering (4 Years, Bachelor of Technology)",4,55,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Mathematics and Computing (4 Years, Bachelor of Science)",4,69,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,144,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,80,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Mining Engineering (4 Years, Bachelor of Technology)",4,95,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Ocean Engineering and Naval Architecture (4 Years, Bachelor of Technology)",4,71,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-kharagpur,"Physics (4 Years, Bachelor of Science)",4,49,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,53,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Aerospace Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,9,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Artificial Intelligence and Data Analytics (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"BS in Mathematics (4 Years, Bachelor of Science)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Biological Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Biological Science (4 Years, Bachelor of Science)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Chemical Engineering (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Civil Engineering (4 Years, Bachelor of Technology)",4,106,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Computational Engineering and Mechanics (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,81,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Electrical Engineering (4 Years, Bachelor of Technology)",4,148,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Engineering Design (5 Years, Bachelor and Master of Technology (Dual Degree))",5,61,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Engineering Physics (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Instrumentation and Biomedical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,122,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,49,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Naval Architecture and Ocean Engineering (4 Years, Bachelor of Technology)",4,65,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-madras,"Physics (4 Years, Bachelor of Science)",4,11,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Agricultural Engineering with Data Analytics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"B.Tech in General Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"B.Tech in Materials Science and Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"B.Tech in Mathematics and Computing (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"B.Tech in Microelectronics & VLSI (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"BS in Chemical Sciences (4 Years, Bachelor of Science)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Bio Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Chemical Engineering with Data Analytics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Civil Engineering (4 Years, Bachelor of Technology)",4,46,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,84,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Electrical Engineering (4 Years, Bachelor of Technology)",4,67,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Engineering Physics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,54,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-mandi,"Quantum Science and Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-palakkad,"Civil Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-palakkad,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-palakkad,"Data Science and Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-palakkad,"Electrical Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-palakkad,"Materials Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-palakkad,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",4,46,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech in CE. - M. Tech. in Geotechnical Engineering (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech in CE. - M. Tech. in Structural Engineering (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech. (CSE) and M.Tech in CSE (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech. (ECE) -M. Tech. in VLSI (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech. (EEE)-M. Tech. in (Power &. Control) (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech. (ME) - M. Tech. in Mechatronics (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B. Tech. (Mathematics & Computing) M. Tech. in (Mathematics & Computing) (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Artificial Intelligence and Data Science) - MBA in Digital Business Management (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,5,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Chemical Engineering) - MBA in Hospital and Health Care Management (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,5,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Chemical Science and Technology) - MBA in Hospital and Health Care Management (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,5,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Civil Engineering) - MBA (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,6,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Computer Science and Engineering) - MBA in Digital Business Management (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,5,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Electrical and Electronics Engineering) - MBA (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,6,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Electronics and Communication Engineering) - MBA in Hospital and Healthcare Management (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,5,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Engineering Physics) - MBA (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,6,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Mathematics and Computing) - MBA in Digital Business Management (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,5,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Mechanical Engineering) - MBA (IIM Mumbai) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,15,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech (Metallurgical and Materials Engineering) - MBA (IIM Bodh Gaya) (5 Years, Bachelor of Technology and MBA (Dual Degree))",5,6,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"B.Tech. in Electronics and Communication Engineering and M.Tech. in Communication Systems (5 Years, Bachelor and Master of Technology (Dual Degree))",5,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"BS in Economics with MBA (IIM Bodh Gaya) (5 Years, Bachelor of Science and MBA (Dual Degree))",5,6,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Chemical Engineering (4 Years, Bachelor of Technology)",4,65,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Chemical Science and Technology (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Civil Engineering (4 Years, Bachelor of Technology)",4,64,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,83,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Economics (4 Years, Bachelor of Science)",4,24,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,48,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,48,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Engineering Physics (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,47,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,82,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-patna,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,43,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Architecture (5 Years, Bachelor of Architecture)",5,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Biosciences and Bioengineering (4 Years, Bachelor of Technology)",4,44,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Chemical Engineering (4 Years, Bachelor of Technology)",4,109,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Chemical Sciences (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,35,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Civil Engineering (4 Years, Bachelor of Technology)",4,154,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,94,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Economics (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,33,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Electrical Engineering (4 Years, Bachelor of Technology)",4,150,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,100,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Energy Engineering (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Engineering Physics (4 Years, Bachelor of Technology)",4,47,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Geological Technology (5 Years, Integrated Master of Technology)",5,38,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Geophysical Technology (5 Years, Integrated Master of Technology)",5,38,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Mathematics & Computing (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,44,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,125,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Physics (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,25,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-roorkee,"Production and Industrial Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Artificial Intelligence and Data Engineering (4 Years, Bachelor of Technology)",4,100,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Chemical Engineering (4 Years, Bachelor of Technology)",4,35,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Civil Engineering (4 Years, Bachelor of Technology)",4,35,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,120,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Digital Agriculture (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Electrical Engineering (4 Years, Bachelor of Technology)",4,120,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Electrical Engineering (Integrated Circuit Design and Technology) (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Engineering Physics (4 Years, Bachelor of Technology)",4,25,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Engineering Science (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,80,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,83,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-ropar,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-tirupati,"Chemical Engineering (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-tirupati,"Civil Engineering (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-tirupati,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-tirupati,"Electrical Engineering (4 Years, Bachelor of Technology)",4,57,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-tirupati,"Engineering Physics (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+iit-tirupati,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Advanced,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Biotechnology and Biochemical Engineering (4 Years, Bachelor of Technology)",4,45,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Chemical Engineering (4 Years, Bachelor of Technology)",4,72,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Chemistry (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Civil Engineering (4 Years, Bachelor of Technology)",4,94,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Computational Mathematics (5 Years, Bachelor and Master of Technology (Dual Degree))",5,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,144,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Electrical Engineering (4 Years, Bachelor of Technology)",4,93,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,91,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Engineering Physics (5 Years, Bachelor and Master of Technology (Dual Degree))",5,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Mathematics & Computing (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,93,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Physics (5 Years, Bachelor of Science and Master of Science (Dual Degree))",5,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-agartala,"Production Engineering (4 Years, Bachelor of Technology)",4,67,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Bio Technology (4 Years, Bachelor of Technology)",4,57,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Chemical Engineering (4 Years, Bachelor of Technology)",4,57,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Civil Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,308,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Electrical Engineering (4 Years, Bachelor of Technology)",4,97,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,173,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Engineering and Computational Mechanics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Materials Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,211,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-allahabad,"Production and Industrial Engineering (4 Years, Bachelor of Technology)",4,,,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+nit-andhra-pradesh,"Bio Technology (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Chemical Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Civil Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-andhra-pradesh,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-arunachal-pradesh,"Biosciences and Bioengineering (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-arunachal-pradesh,"Civil Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-arunachal-pradesh,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-arunachal-pradesh,"Electrical Engineering (4 Years, Bachelor of Technology)",4,42,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-arunachal-pradesh,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-arunachal-pradesh,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,42,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Architecture (5 Years, Bachelor of Architecture)",5,100,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"B. Tech. and M. Tech. in Engineering and Computational Mechanics (Dual Degree) (5 Years, Bachelor and Master of Technology (Dual Degree))",5,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Chemical Engineering (4 Years, Bachelor of Technology)",4,71,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Civil Engineering (4 Years, Bachelor of Technology)",4,101,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,229,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Electrical Engineering (4 Years, Bachelor of Technology)",4,102,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Electrical Engineering with E Mobility (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,173,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Energy and Electrical Vehicle Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Materials and Metallurgical Engineering (4 Years, Bachelor of Technology)",4,71,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Mathematics and Data Science (5 Years, Bachelor and Master of Technology (Dual Degree))",5,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,184,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-bhopal,"Planning (4 Years, Bachelor of Planning)",4,52,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Architecture (5 Years, Bachelor of Architecture)",5,59,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"B. Tech. (Mathematics & Computing) M. Tech. in (Mathematics & Computing) (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",5,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Bio Technology (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Chemical Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Civil Engineering (4 Years, Bachelor of Technology)",4,172,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,172,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,172,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,172,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Energy Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Engineering Physics (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Materials Science and Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,172,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-calicut,"Production Engineering (4 Years, Bachelor of Technology)",4,59,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Aerospace Engineering (4 Years, Bachelor of Technology)",4,24,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",4,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Civil Engineering (4 Years, Bachelor of Technology)",4,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,120,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Electrical Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-delhi,"VLSI Design and Technology (4 Years, Bachelor of Technology)",4,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"B.Tech in Mathematics and Computing (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Bio Technology (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Biotechnology (5 Years, Bachelor and Master of Technology (Dual Degree))",5,7,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Chemical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,7,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Chemistry (5 Years, Integrated Master of Science)",5,19,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Civil Engineering (4 Years, Bachelor of Technology)",4,80,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,187,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,100,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,97,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,187,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-durgapur,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-goa,"Civil Engineering (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-goa,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-goa,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-goa,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-goa,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,37,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Architecture (5 Years, Bachelor of Architecture)",5,58,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,76,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Civil Engineering (4 Years, Bachelor of Technology)",4,123,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,124,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Computer Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,28,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,125,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,117,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Electronics and Communication Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,28,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Engineering Physics (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Materials Science and Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-hamirpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,125,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Architecture (5 Years, Bachelor of Architecture)",5,77,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Artificial Intelligence and Data Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Civil Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,117,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,117,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,117,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Engineering Physics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jaipur,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,74,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Artificial Intelligence (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Bio Technology (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Chemical Engineering (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Civil Engineering (4 Years, Bachelor of Technology)",4,80,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,158,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Data Science and Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Electrical Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,85,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Electronics and VLSI Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Industrial and Production Engineering (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Information Technology (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Instrumentation and Control Engineering (4 Years, Bachelor of Technology)",4,90,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,110,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jalandhar,"Textile Technology (4 Years, Bachelor of Technology)",4,70,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Civil Engineering (4 Years, Bachelor of Technology)",4,99,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,114,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Engineering and Computational Mechanics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,99,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-jamshedpur,"Production and Industrial Engineering (4 Years, Bachelor of Technology)",4,62,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Artificial Intelligence (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Chemical Engineering (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Civil Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Computational and Data Science (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Information Technology (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,174,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-karnataka-surathkal,"Mining Engineering (4 Years, Bachelor of Technology)",4,58,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Architecture (5 Years, Bachelor of Architecture)",5,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Artificial Intelligence and Machine Learning (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Civil Engineering (4 Years, Bachelor of Technology)",4,108,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Civil Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,108,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Computer Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Electrical Engineering (4 Years, Bachelor of Technology)",4,108,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Electrical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,108,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Electronics and Communication Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Industrial Internet of Things (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Information Technology (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,57,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,108,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Mechanical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Microelectronics & VLSI Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"Production and Industrial Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"ROBOTICS & AUTOMATION (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-kurukshetra,"SUSTAINABLE ENERGY TECHNOLOGIES (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Civil Engineering (4 Years, Bachelor of Technology)",4,38,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Civil Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,74,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Computer Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,38,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Electrical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,38,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Electronics and Communication Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,38,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-manipur,"Mechanical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-meghalaya,"Civil Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-meghalaya,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-meghalaya,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-meghalaya,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-meghalaya,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Chemical Science and Technology (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Civil Engineering (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Electrical Engineering (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,31,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,10,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-mizoram,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,32,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagaland,"Civil Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagaland,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagaland,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagaland,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagaland,"Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagaland,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,33,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Architecture (5 Years, Bachelor of Architecture)",5,78,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Chemical Technology (Bioprocess Technology) (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Civil Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Computer Science and Engineering (Artificial Intelligence and Data Science) (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Electronics Engineering (VLSI Design and Technology) (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Engineering Physics (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Mathematics and Computing (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-nagpur,"Mining Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Architecture (5 Years, Bachelor of Architecture)",5,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",4,75,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Chemical Technology (5 Years, Bachelor and Master of Technology (Dual Degree))",5,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Civil Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Civil Engineering with Specialization in Construction Technology and Management (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,150,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Computer Science and Engineering with Specialization in Cyber Security (5 Years, Bachelor and Master of Technology (Dual Degree))",5,22,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Computer Science and Engineering with Specialization in Data Science (5 Years, Bachelor and Master of Technology (Dual Degree))",5,23,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Electrical Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Electrical Engineering with Specialization In Power System Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,23,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Electronics Engineering (VLSI Design and Technology) (4 Years, Bachelor of Technology)",4,80,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,100,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Electronics and Communication Engineering with Specialization in Microelectronics and VLSI System Design (5 Years, Bachelor and Master of Technology (Dual Degree))",5,22,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Material Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Mathematics and Computing Technology (5 Years, Bachelor and Master of Technology (Dual Degree))",5,25,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,116,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Mechanical Engineering with Specialization in Manufacturing and Industrial Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,23,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-patna,"Mechatronics and Automation Engineering (4 Years, Bachelor of Technology)",4,26,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-puducherry,"Civil Engineering (4 Years, Bachelor of Technology)",4,45,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-puducherry,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-puducherry,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-puducherry,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-puducherry,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,50,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Architecture (5 Years, Bachelor of Architecture)",5,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Bio Medical Engineering (4 Years, Bachelor of Technology)",4,79,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Bio Technology (4 Years, Bachelor of Technology)",4,79,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Chemical Engineering (4 Years, Bachelor of Technology)",4,79,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Civil Engineering (4 Years, Bachelor of Technology)",4,97,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,114,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Electrical Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,114,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Information Technology (4 Years, Bachelor of Technology)",4,114,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,115,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-raipur,"Mining Engineering (4 Years, Bachelor of Technology)",4,97,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Architecture (5 Years, Bachelor of Architecture)",5,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Artificial Intelligence (4 Years, Bachelor of Technology)",4,45,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"B.Tech in Mathematics and Computing (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Bio Medical Engineering (4 Years, Bachelor of Technology)",4,35,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Bio Technology (4 Years, Bachelor of Technology)",4,35,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Ceramic Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Ceramic Engineering and M.Tech Industrial Ceramic (5 Years, Bachelor and Master of Technology (Dual Degree))",5,13,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Chemical Engineering (4 Years, Bachelor of Technology)",4,63,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Chemical Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Chemistry (5 Years, Integrated Master of Science)",5,22,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Civil Engineering (4 Years, Bachelor of Technology)",4,72,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,113,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Electrical Engineering (4 Years, Bachelor of Technology)",4,113,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,56,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",4,56,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Engineering Physics (4 Years, Bachelor of Technology)",4,26,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Food Process Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Industrial Design (4 Years, Bachelor of Technology)",4,28,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Life Science (5 Years, Integrated Master of Science)",5,20,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Mathematics (5 Years, Integrated Master of Science)",5,,,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+nit-rourkela,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,113,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",4,60,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Metallurgical and Materials Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,13,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Mining Engineering (4 Years, Bachelor of Technology)",4,38,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Mining Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",5,12,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-rourkela,"Physics (5 Years, Integrated Master of Science)",5,,,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx,2026-12-22
+nit-sikkim,"Artificial Intelligence and Machine Learning (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-sikkim,"Civil Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-sikkim,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,40,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-sikkim,"Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-sikkim,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-sikkim,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,30,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-silchar,"Civil Engineering (4 Years, Bachelor of Technology)",4,157,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-silchar,"Computer Science and Engineering (4 Years, Bachelor of Technology)",4,161,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-silchar,"Electrical Engineering (4 Years, Bachelor of Technology)",4,162,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-silchar,"Electronics and Communication Engineering (4 Years, Bachelor of Technology)",4,162,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-silchar,"Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",4,100,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
+nit-silchar,"Mechanical Engineering (4 Years, Bachelor of Technology)",4,161,2026-27,,JEE Main,,,,,https://josaa.admissions.nic.in/applicant/seatmatrix/seatmatrixinfo.aspx,2026-12-22
