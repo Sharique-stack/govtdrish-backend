@@ -111,3 +111,36 @@ def streams_from_name(name: str) -> list:
         if re.search(rf"\b(?:{words})\b", subject):
             found.append(stream)
     return found
+
+
+def find_pin(text: str) -> str:
+    """The six-digit postal code in a text ("221 002" counts), or ""."""
+    match = re.search(r"(?<!\d)(\d{3})\s?(\d{3})(?!\d)", text or "")
+    return match.group(1) + match.group(2) if match else ""
+
+
+def confirmed_city(address: str, pin: str, postal: dict) -> str:
+    """A town named in the address that India Post also gives for the address's pin code.
+
+    postal maps a pin to its post offices; a town counts only when it is that pin's district,
+    division or region (never just a post-office or locality name). The town is returned as
+    the address spells it, the last such place named in the address.
+    """
+    offices = postal.get(pin) or []
+    if not pin or not offices:
+        return ""
+    places = set()
+    for office in offices:
+        for field in ("District", "Division", "Region"):
+            value = re.sub(r"\bHQ\b", "", office.get(field) or "", flags=re.I)
+            if value.strip():
+                places.add(_key(value))
+    parts = [p.strip(" .-") for p in re.split(r"[,;\n()/\-]", address or "")]
+    for part in reversed(parts):
+        words = _key(re.sub(r"\d+", " ", part))
+        if not words or words in STATE_KEYS:
+            continue
+        if words in places:
+            town = re.sub(r"\d+", "", part).strip(" .-")
+            return town.title() if town.isupper() or town.islower() else town
+    return ""

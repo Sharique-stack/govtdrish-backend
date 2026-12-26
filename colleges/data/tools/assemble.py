@@ -38,7 +38,7 @@ from django.utils.text import slugify  # noqa: E402
 from colleges.loader import COLUMNS, COVERABLE_FIELDS  # noqa: E402
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
-from places import canonical_state, city_from_address, streams_from_name  # noqa: E402
+from places import canonical_state, city_from_address, confirmed_city, find_pin, streams_from_name  # noqa: E402
 
 JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
@@ -76,6 +76,15 @@ SLUG_ABBREVIATIONS = (
     ("national institute of technology", "nit"),
 )
 MAX_SLUG = 120
+
+
+def load_postal():
+    """India Post pin-code records saved by postal.py (confirm a town named in an address)."""
+    paths = sorted((DATA_DIR / "raw" / "postal").glob("*pincodes*.json.gz"))
+    return json.loads(gzip.decompress(paths[-1].read_bytes())) if paths else {}
+
+
+POSTAL = load_postal()
 
 
 def clean(text):
@@ -197,7 +206,8 @@ def add_bihar(colleges, engineering):
         if not row["ownership_as_listed"].lower().startswith("gov"):
             raise SystemExit(f"unexpected ownership {row['ownership_as_listed']!r} for {row['name']!r}")
         college = colleges.add("bihar", row["name"], url, city=row["city"])
-        college.set("city", row["city"], url)
+        city = row["city"] or confirmed_city(row["address_as_listed"], find_pin(row["address_as_listed"]), POSTAL)
+        college.set("city", city, url)
         college.set("state", "Bihar", url)
         college.set("ownership_type", "Government", url)
         college.set("institution_type", "Affiliated college", url)
@@ -318,7 +328,8 @@ def add_ugc_universities(colleges):
                 colleges.by_slug[slug].set("website", website, UGC_URL)
             continue
         address = ", ".join(clean(record.get(key)) for key in ("address", "address1", "address2") if record.get(key))
-        city = city_from_address(address, state)
+        city = city_from_address(address, state) or confirmed_city(
+            address, find_pin(str(record.get("Zip") or "")) or find_pin(address), POSTAL)
         slug = base_slug(name)
         for suffix in (city, state):
             if slug in colleges.by_slug and suffix:

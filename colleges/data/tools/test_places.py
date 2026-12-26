@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from places import canonical_state, city_from_address  # noqa: E402
+from places import canonical_state, city_from_address, confirmed_city, find_pin  # noqa: E402
 
 
 class CanonicalStateTests(unittest.TestCase):
@@ -61,6 +61,38 @@ class CityFromAddressTests(unittest.TestCase):
     def test_empty_or_state_only_addresses_give_nothing(self):
         self.assertEqual(city_from_address("", "Bihar"), "")
         self.assertEqual(city_from_address("Bihar", "Bihar"), "")
+
+
+POSTAL = {
+    "781022": [{"Name": "Beltola", "District": "Kamrup Metropolitan", "Division": "Guwahati", "Region": "Assam"}],
+    "221002": [{"Name": "Varanasi City", "District": "Varanasi", "Division": "Varanasi", "Region": "Lucknow HQ"}],
+    "562110": [{"Name": "Devanahalli", "District": "Bangalore Rural", "Division": "Bangalore East", "Region": "Bangalore HQ"}],
+}
+
+
+class FindPinTests(unittest.TestCase):
+    def test_pins_are_found_in_text(self):
+        self.assertEqual(find_pin("Road, Guwahati, Assam-781022"), "781022")
+        self.assertEqual(find_pin("Varanasi-221 002 (U.P)"), "221002")
+        self.assertEqual(find_pin("no pin here 12345"), "")
+        self.assertEqual(find_pin("Pin : 6706456"), "")  # seven digits is not a pin
+
+
+class ConfirmedCityTests(unittest.TestCase):
+    def test_a_town_in_the_address_that_the_pin_confirms(self):
+        self.assertEqual(confirmed_city("No. 242, Pir Ajan Fakir Road, Beltola, Guwahati, Assam-781022", "781022", POSTAL), "Guwahati")
+        self.assertEqual(confirmed_city("Varanasi-221 002 (U.P)", "221002", POSTAL), "Varanasi")
+
+    def test_a_locality_or_unconfirmed_town_gives_nothing(self):
+        self.assertEqual(confirmed_city("Road, Beltola, Assam-781022", "781022", POSTAL), "")
+        self.assertEqual(confirmed_city("Devanahalli Town, Bangalore Rural-562110 (Karnataka) Bangalore", "562110", POSTAL), "Bangalore")
+
+    def test_digits_stuck_to_the_town_are_dropped(self):
+        self.assertEqual(confirmed_city("Main Road, Varanasi221002", "221002", POSTAL), "Varanasi")
+
+    def test_an_unknown_pin_gives_nothing(self):
+        self.assertEqual(confirmed_city("Guwahati 999999", "999999", POSTAL), "")
+        self.assertEqual(confirmed_city("Guwahati", "", POSTAL), "")
 
 
 if __name__ == "__main__":
