@@ -182,10 +182,15 @@ class DistrictOnlyCollegeTests(TestCase):
         college = College.objects.get(slug="aazad-college")
         self.assertEqual((college.city, college.district, college.ownership_type), ("", "Prakasam", ""))
 
-    def test_without_a_district_city_and_owner_are_still_required(self):
+    def test_without_a_district_the_city_is_still_required(self):
         dataset = self.directory_dataset(); dataset["colleges.csv"][0]["district"] = ""
         self.assertTrue(self.errors_mention(dataset, "city"))
-        self.assertTrue(self.errors_mention(dataset, "ownership_type"))
+
+    def test_an_owner_is_never_required(self):
+        dataset = self.directory_dataset()
+        dataset["colleges.csv"][0].update(district="", city="Prakasam town")
+        dataset["sources.csv"][0]["covers"] = "name|city|state|institution_type"
+        self.assertEqual(self.load(dataset).errors, [])
 
     def test_a_district_must_be_covered_by_a_source(self):
         dataset = self.directory_dataset(); dataset["sources.csv"][0]["covers"] = "name|state|institution_type"

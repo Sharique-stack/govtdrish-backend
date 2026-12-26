@@ -249,14 +249,15 @@ def _validate_colleges(rows, ctx, errors):
         c = RowChecker(filename, line, row, errors)
         slug = c.slug()
         new = slug not in ctx.db_slugs
-        # A new college needs a city and an owner, unless the file gives its district instead.
+        # A new college needs a city, unless the file gives its district instead. An owner is
+        # filled in only where a source states it, so it is never required.
         full = new and not row.get("district", "").strip()
         values = {
             "name": c.text("name", max_length=200, required=True),
             "city": c.text("city", max_length=100, required=full),
             "district": c.text("district", max_length=100),
             "state": c.text("state", max_length=100, required=new),
-            "ownership_type": c.choice("ownership_type", OWNERSHIP_TYPES, required=full),
+            "ownership_type": c.choice("ownership_type", OWNERSHIP_TYPES),
             "institution_type": c.choice("institution_type", INSTITUTION_TYPES),
             "estd_year": c.integer("estd_year", 1800, ctx.this_year),
             "website": c.url("website", max_length=300),

@@ -38,6 +38,7 @@ from django.utils.text import slugify  # noqa: E402
 from colleges.loader import BANNED_WORD_RE, COLUMNS, COVERABLE_FIELDS  # noqa: E402
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
+from nirf import loose_key, read_all as read_nirf, tidy_name  # noqa: E402
 from moe_parse import parse_record  # noqa: E402
 from places import canonical_state, city_from_address, confirmed_city, find_pin, pin_district, streams_from_name  # noqa: E402
 
@@ -45,6 +46,7 @@ JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
 SEATS_URL = JOSAA_BASE + "seatmatrixinfo.aspx"
 UGC_URL = "https://www.ugc.gov.in/universitydetails/university"
+NIRF_DIR = DATA_DIR / "raw" / "nirf"
 POSTAL_URL = "https://api.postalpincode.in/pincode/"
 MOE_URL = "https://data.gov.in/resource/list-all-colleges-2012-2013"
 
@@ -60,7 +62,7 @@ TITLES = {
 SEATS_ACADEMIC_YEAR = "2026-27"
 CUTOFF_YEAR = 2025
 
-REQUIRED_FIELDS = ("name", "city", "state", "ownership_type")  # unless the college has a district
+REQUIRED_FIELDS = ("name", "city", "state")  # unless the college has a district; an owner only where a source states it
 
 # NMC management type -> ownership_type
 NMC_OWNERSHIP = {"Government": "Government", "Private": "Private", "Trust": "Private"}
@@ -399,6 +401,91 @@ def add_moe_colleges(colleges):
     return new, listed
 
 
+def flat(text):
+    return " ".join(re.findall(r"[a-z0-9]+", str(text or "").lower().replace("&", " and ")))
+
+
+PLACE_ALIASES = (("bengaluru", "bangalore"), ("gurugram", "gurgaon"), ("prayagraj", "allahabad"),
+                 ("kolkata", "calcutta"), ("kochi", "cochin"), ("mangaluru", "mangalore"),
+                 ("mysuru", "mysore"), ("thiruvananthapuram", "trivandrum"), ("vadodara", "baroda"),
+                 ("ahmedabad", "ahmadabad"), ("kanyakumari", "kanniyakumari"), ("puducherry", "pondicherry"))
+
+
+def with_aliases(places):
+    places = {place for place in places if place}
+    for a, b in PLACE_ALIASES:
+        if a in places or b in places:
+            places |= {a, b}
+    return places
+
+
+def same_place(college, nirf_city):
+    """False only when the college's own city or district is known and differs from NIRF's city
+    (which its name may still contain, as in 'Manipal Institute of Technology, Manipal')."""
+    places = with_aliases({flat(college.get("city")), flat(college.get("district"))})
+    cities = with_aliases({flat(nirf_city)})
+    return (not places or not cities or bool(places & cities)
+            or any(f" {city} " in f" {flat(college.get('name'))} " for city in cities))
+
+
+def find_college(colleges, by_state, name, state, city):
+    """The one college a NIRF row names: the same normalized name in the state, or the same name once
+    spelling and a trailing place are ignored (and the city fits); None if none or several fit."""
+    exact = normalize_name(name)
+    same_name = [slug for slug in by_state.get(state, ()) if normalize_name(colleges.by_slug[slug].get("name")) == exact]
+    if len(same_name) == 1:
+        return same_name[0]
+    if same_name:
+        same_name = [slug for slug in same_name if same_place(colleges.by_slug[slug], city)]
+        return same_name[0] if len(same_name) == 1 else None
+    row_places = with_aliases({flat(state), flat(city)})
+    key = loose_key(name, row_places)
+    found = []
+    for slug in by_state.get(state, ()):
+        c = colleges.by_slug[slug]
+        places = with_aliases({flat(c.get("state")), flat(c.get("city")), flat(c.get("district")), flat(city)})
+        if loose_key(c.get("name"), places) == key and same_place(c, city):
+            found.append(slug)
+    return found[0] if len(found) == 1 else None
+
+
+def add_nirf(colleges, rows):
+    """NIRF ranked rows -> rankings. A row joins the college it names (matches.csv first, then
+    find_college); any other row becomes a new college with the city and state NIRF gives, and its
+    owner stays blank. Returns (ranking rows, new, matched)."""
+    by_state = {}
+    for slug, c in colleges.by_slug.items():
+        by_state.setdefault(c.get("state"), []).append(slug)
+    rankings, new, matched, ranked = [], 0, 0, set()
+    for row in sorted(rows, key=lambda r: (r["list"], r["rank"], r["id"])):
+        name, state = tidy_name(row["name"]), canonical_state(row["state"])
+        url = row["source_url"]
+        slug = colleges.matches.get(("nirf", name)) or find_college(colleges, by_state, name, state, row["city"])
+        if slug is not None and (slug, row["list"], row["year"]) in ranked:
+            slug = None  # two colleges with one name in the same list: the second is a different college
+        if slug is not None:
+            matched += 1
+            if not colleges.by_slug[slug].get("city") and not colleges.by_slug[slug].get("district"):
+                colleges.by_slug[slug].set("city", row["city"], url)  # NIRF names the city
+        else:
+            slug = base_slug(name)
+            for suffix in (row["city"], state):
+                if slug in colleges.by_slug and suffix:
+                    slug = cut_slug(slugify(f"{base_slug(name)} {suffix}"))
+            if slug in colleges.by_slug:
+                raise SystemExit(f"slug collision on {slug!r} for {name!r}: settle it in matches.csv")
+            college = colleges.by_slug[slug] = Candidate(slug, name)
+            college.list_url = url
+            for field, value in (("name", name), ("city", row["city"]), ("state", state)):
+                college.set(field, value, url)
+            by_state.setdefault(state, []).append(slug)
+            new += 1
+        ranked.add((slug, row["list"], row["year"]))
+        rankings.append({"slug": slug, "framework": "NIRF", "list": row["list"], "year": row["year"],
+                         "rank": row["rank"], "source_url": url})
+    return rankings, new, matched
+
+
 def apply_base_facts(colleges, facts):
     """Researched facts override list values and carry their own source."""
     titles, checked, seen = {}, {}, set()
@@ -484,11 +571,6 @@ def main():
     parser.add_argument("--base-facts", type=Path, default=TOOLS_DIR / "base_facts.csv")
     args = parser.parse_args()
 
-    nirf = sorted(args.work.glob("nirf_*.csv"))
-    if nirf:
-        raise SystemExit(f"NIRF files found ({', '.join(p.name for p in nirf)}) but the NIRF merge "
-                         "is not implemented yet; add it here before assembling")
-
     orcr = read_csv(args.work / "josaa_orcr.csv")
     seats = read_csv(args.work / "josaa_seats.csv")
     colleges = Colleges({(row["source"], clean(row["source_name"])): row["slug"]
@@ -500,6 +582,8 @@ def main():
     universities_new, universities_listed = add_ugc_universities(colleges)
     moe_new, moe_listed = add_moe_colleges(colleges)
     fact_titles, fact_checked = apply_base_facts(colleges, read_csv(args.base_facts))
+    nirf_rows = read_nirf(NIRF_DIR)
+    rankings, nirf_new, nirf_matched = add_nirf(colleges, nirf_rows)
 
     ugc_date = retrieved("ugc", "universities")
     list_dates = {
@@ -510,6 +594,10 @@ def main():
         POSTAL_URL: retrieved("postal", "pincodes"),
     }
     titles = dict(TITLES)
+    nirf_checked = (NIRF_DIR / "RETRIEVED.txt").read_text().strip() if (NIRF_DIR / "RETRIEVED.txt").exists() else ""
+    for row in nirf_rows:
+        list_dates[row["source_url"]] = nirf_checked
+        titles[row["source_url"]] = f"NIRF {row['year']} {row['list']} ranking"
     for marker, source, pattern, title in (
         ("UGEAC", "bihar", "UGEAC", "BCECEB UGEAC 2026 seat matrix"),
         ("nmc.org.in", "nmc", "nmc-mbbs", "NMC list of colleges teaching MBBS"),
@@ -566,18 +654,19 @@ def main():
                      key=lambda row: (row["slug"], row["course_name"]))
 
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("colleges.csv", college_rows), ("sources.csv", source_rows), ("rankings.csv", []),
+    for name, rows in (("colleges.csv", college_rows), ("sources.csv", source_rows), ("rankings.csv", rankings),
                        ("courses.csv", courses), ("cutoffs.csv", cutoffs)):
         write_csv(args.out / name, COLUMNS[name], rows)
     write_csv(args.work / "needs_research.csv", ("slug", "name", "missing_fields", "candidate_source_url"), held)
 
     print(f"candidate colleges: {len(colleges.by_slug)}; written: {len(college_rows)}; "
           f"held for research: {len(held)} (see {args.work / 'needs_research.csv'})")
+    print(f"NIRF rows: {len(nirf_rows)}; matched to colleges: {nirf_matched}; new colleges: {nirf_new}")
     print(f"Ministry of Education colleges: {moe_new} new, {moe_listed} already listed")
     print(f"UGC universities: {universities_new} new, {universities_listed} already listed")
     print(f"NMC medical colleges: {len(medical)}; already listed elsewhere: {medical_matched}; "
           f"written: {len({c.slug for c, _ in medical} & written)}")
-    print(f"sources: {len(source_rows)}; rankings: 0 (no NIRF files); "
+    print(f"sources: {len(source_rows)}; rankings: {len(rankings)}; "
           f"courses: {len(courses)}; cutoffs: {len(cutoffs)}")
 
 
