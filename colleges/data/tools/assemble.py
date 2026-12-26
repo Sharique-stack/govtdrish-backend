@@ -13,6 +13,8 @@ DIR/needs_research.csv and held back together with its courses and cutoffs.
 """
 import argparse
 import csv
+import gzip
+import json
 import os
 import re
 import sys
@@ -36,6 +38,7 @@ from django.utils.text import slugify  # noqa: E402
 from colleges.loader import COLUMNS, COVERABLE_FIELDS  # noqa: E402
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
+from places import canonical_state, city_from_address  # noqa: E402
 
 JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
@@ -53,6 +56,9 @@ SEATS_ACADEMIC_YEAR = "2026-27"
 CUTOFF_YEAR = 2025
 
 REQUIRED_FIELDS = ("name", "city", "state", "ownership_type")
+
+# NMC management type -> ownership_type
+NMC_OWNERSHIP = {"Government": "Government", "Private": "Private", "Trust": "Private"}
 
 # UGC category -> (institution_type, ownership_type; "" where the list is silent)
 UGC_CATEGORIES = {
@@ -199,7 +205,7 @@ def add_bihar(colleges, engineering):
 
 
 def add_nmc(colleges, rows):
-    """Government medical colleges. Returns (candidate, row) pairs and the number already listed.
+    """Medical colleges of every management type. Returns (candidate, row) pairs and the number already listed.
 
     A college is the same as one already present only if both the normalized name and the
     state agree (or matches.csv says so); many states have a "Government Medical College".
@@ -208,7 +214,8 @@ def add_nmc(colleges, rows):
     added, matched = [], 0
     for row in rows:
         name, state, url = clean(row["college_name"]), row["state"], row["source_url"]
-        if row["management_type"] != "Government":
+        ownership = NMC_OWNERSHIP.get(row["management_type"])
+        if ownership is None:
             raise SystemExit(f"unexpected management type {row['management_type']!r} for {name!r}")
         key = (normalize_name(name), state)
         slug = colleges.matches.get(("nmc", name)) or present.get(key)
@@ -229,7 +236,7 @@ def add_nmc(colleges, rows):
         college.set("name", name, url)
         college.set("city", row["city"], url)
         college.set("state", state, url)
-        college.set("ownership_type", "Government", url)
+        college.set("ownership_type", ownership, url)
         college.set("institution_type", "Medical college", url)
         year = row["inception_year"]
         if year.isdigit() and 1800 <= int(year) <= date.today().year:
@@ -267,6 +274,67 @@ def apply_ugc(colleges, ugc):
         college.set("institution_type", institution_type, UGC_URL)
         college.set("ownership_type", ownership, UGC_URL)
         college.set("state", row["state"], UGC_URL)
+
+
+UGC_FILES = (
+    ("central", "Central university", "Government"),
+    ("state", "State university", "Government"),
+    ("state-private", "Private university", "Private"),
+    ("deemed", "Deemed university", ""),  # the list does not say who runs a deemed university
+)
+
+
+def ugc_records():
+    for kind, institution_type, ownership in UGC_FILES:
+        path = sorted((DATA_DIR / "raw" / "ugc").glob(f"*universities-{kind}.json.gz"))[-1]
+        for record in json.loads(gzip.decompress(path.read_bytes()))["List"]:
+            yield institution_type, ownership, record
+
+
+def web_address(text):
+    text = clean(text)
+    if not text or " " in text:
+        return ""
+    if not re.match(r"https?://", text, re.I):
+        text = "https://" + text
+    return text if re.match(r"https?://[\w.-]+\.[a-z]{2,}(/\S*)?$", text, re.I) and len(text) <= 300 else ""
+
+
+def add_ugc_universities(colleges):
+    """Every university on UGC's list. A university already listed (same normalized name) only gains
+    its website; a new one takes state, ownership, type and website from the list and its town from
+    the end of the UGC address. Returns (new, already listed, deemed with no ownership stated)."""
+    known = {normalize_name(c.get("name")): slug for slug, c in colleges.by_slug.items()}
+    new = listed = 0
+    for institution_type, ownership, record in ugc_records():
+        name, state = clean(record["uni_name"]), canonical_state(clean(record["state"]))
+        if not name or not state:
+            continue
+        website = web_address(record.get("url"))
+        slug = colleges.matches.get(("ugc", name)) or known.get(normalize_name(name))
+        if slug is not None:
+            listed += 1
+            if website:
+                colleges.by_slug[slug].set("website", website, UGC_URL)
+            continue
+        address = ", ".join(clean(record.get(key)) for key in ("address", "address1", "address2") if record.get(key))
+        city = city_from_address(address, state)
+        slug = base_slug(name)
+        for suffix in (city, state):
+            if slug in colleges.by_slug and suffix:
+                slug = cut_slug(slugify(f"{base_slug(name)} {suffix}"))
+        counter = 2
+        while slug in colleges.by_slug:
+            slug = cut_slug(f"{slugify(name)}-{counter}")
+            counter += 1
+        college = colleges.by_slug[slug] = Candidate(slug, name)
+        college.list_url = UGC_URL
+        known[normalize_name(name)] = slug
+        for field, value in (("name", name), ("state", state), ("city", city), ("ownership_type", ownership),
+                             ("institution_type", institution_type), ("website", website)):
+            college.set(field, value, UGC_URL)
+        new += 1
+    return new, listed
 
 
 def apply_base_facts(colleges, facts):
@@ -367,6 +435,7 @@ def main():
     add_bihar(colleges, read_csv(args.work / "bihar_engineering.csv"))
     medical, medical_matched = add_nmc(colleges, read_csv(args.work / "nmc_medical.csv"))
     apply_ugc(colleges, read_csv(args.work / "ugc_universities.csv"))
+    universities_new, universities_listed = add_ugc_universities(colleges)
     fact_titles, fact_checked = apply_base_facts(colleges, read_csv(args.base_facts))
 
     ugc_date = retrieved("ugc", "universities")
@@ -384,6 +453,10 @@ def main():
             if marker in college.list_url:
                 list_dates[college.list_url] = retrieved(source, pattern)
                 titles[college.list_url] = title
+
+    for college in colleges.by_slug.values():  # one spelling per state across every source
+        if college.get("state"):
+            college.values["state"] = (canonical_state(college.get("state")), college.values["state"][1])
 
     written, held, college_rows, source_rows = set(), [], [], []
     for slug, college in sorted(colleges.by_slug.items()):
@@ -429,7 +502,8 @@ def main():
 
     print(f"candidate colleges: {len(colleges.by_slug)}; written: {len(college_rows)}; "
           f"held for research: {len(held)} (see {args.work / 'needs_research.csv'})")
-    print(f"NMC government medical colleges: {len(medical)}; already listed elsewhere: {medical_matched}; "
+    print(f"UGC universities: {universities_new} new, {universities_listed} already listed")
+    print(f"NMC medical colleges: {len(medical)}; already listed elsewhere: {medical_matched}; "
           f"written: {len({c.slug for c, _ in medical} & written)}")
     print(f"sources: {len(source_rows)}; rankings: 0 (no NIRF files); "
           f"courses: {len(courses)}; cutoffs: {len(cutoffs)}")

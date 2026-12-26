@@ -1,8 +1,8 @@
-"""Government medical colleges of every state, from the National Medical Commission.
+"""Medical colleges of every state, from the National Medical Commission.
 
 Usage: python -I nmc.py --out DIR [--from-raw]
-Source: NMC's list of colleges teaching MBBS (nmc.org.in), keeping only the colleges
-whose management type is "Government". Writes nmc_medical.csv to DIR (college_name,
+Source: NMC's list of colleges teaching MBBS (nmc.org.in), every management type
+(Government, Private, Trust). Writes nmc_medical.csv to DIR (college_name,
 state, city, address_as_listed, management_type, inception_year, approved_seat,
 source_url). Gzipped snapshots go to colleges/data/raw/nmc/ with only the college and
 place fields; the per-college response also carries named officials' phone numbers and
@@ -106,12 +106,14 @@ def fetch(session):
     if len(listed) != j["pagination"]["total"]:
         raise RuntimeError(f"fetched {len(listed)} records; NMC reports {j['pagination']['total']}")
     parsing.save_html("nmc", "nmc-mbbs-list-all", json.dumps(listed, indent=1), ext="json")
-    details = {}
-    for d in government(listed):
-        cid = d["college_id"]
+    details = all_details()  # addresses fetched in earlier runs are reused
+    for d in mbbs(listed):
+        cid = str(d["college_id"])
+        if cid in details:
+            continue
         data = parsing.polite_get(session, NMC_DETAIL.format(int(cid)), headers=JSON_HEADERS).json()["data"]
-        details[str(cid)] = {k: data.get(k) for k in DETAIL_FIELDS}
-    parsing.save_html("nmc", "nmc-mbbs-government-college-places", json.dumps(details, indent=1), ext="json")
+        details[cid] = {k: data.get(k) for k in DETAIL_FIELDS}
+    parsing.save_html("nmc", "nmc-mbbs-college-places", json.dumps(details, indent=1), ext="json")
     return listed, details
 
 
@@ -122,13 +124,21 @@ def newest(pattern):
     return json.loads(gzip.decompress(paths[-1].read_bytes()))
 
 
-def government(listed):
-    return [d for d in listed if d["course_name"] == "M.B.B.S." and d["management_type"] == "Government"]
+def mbbs(listed):
+    return [d for d in listed if d["course_name"] == "M.B.B.S."]
+
+
+def all_details():
+    """Address records from every saved snapshot, newer ones winning."""
+    details = {}
+    for path in sorted((parsing.RAW_DIR / "nmc").glob("*college-places*")):
+        details.update(json.loads(gzip.decompress(path.read_bytes())))
+    return details
 
 
 def build(listed, details):
     rows = []
-    for d in government(listed):
+    for d in mbbs(listed):
         det = details[str(d["college_id"])]
         name, state, address = clean(d["college_name"]), clean(d["state_name"]), clean(det["address"])
         rows.append({"college_name": name, "state": state,
@@ -145,7 +155,7 @@ def main():
     a = ap.parse_args()
     if a.from_raw:
         listed = newest("list-all")
-        details = newest("government-college-places")
+        details = all_details()
     else:
         listed, details = fetch(parsing.make_session())
     rows = build(listed, details)
@@ -156,7 +166,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print("management types:", dict(Counter(d["management_type"] for d in listed)))
-    print(f"nmc_medical.csv: {len(rows)} government colleges of {len(listed)} listed; "
+    print(f"nmc_medical.csv: {len(rows)} colleges of {len(listed)} listed; "
           f"{sum(bool(r['city']) for r in rows)} with a city")
 
 

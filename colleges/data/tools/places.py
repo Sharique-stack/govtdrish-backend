@@ -1,0 +1,87 @@
+"""Small helpers for place names in the fetched lists: one spelling per state, and the town in an address."""
+import re
+
+STATES = (
+    "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh",
+    "Chhattisgarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana",
+    "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep",
+    "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry",
+    "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand",
+    "West Bengal",
+)
+ALIASES = {
+    "chattisgarh": "Chhattisgarh",
+    "orissa": "Odisha",
+    "pondicherry": "Puducherry",
+    "uttaranchal": "Uttarakhand",
+    "nct of delhi": "Delhi",
+    "delhi nct": "Delhi",
+    "dadra and nagar haveli": STATES[7],
+    "daman and diu": STATES[7],
+    "the dadra and nagar haveli and daman and diu": STATES[7],
+}
+
+
+def _key(text: str) -> str:
+    return " ".join(re.sub(r"[^a-z ]", " ", text.lower().replace("&", " and ")).split())
+
+
+_LOOKUP = {_key(name): name for name in STATES}
+_LOOKUP.update(ALIASES)
+
+
+def canonical_state(name: str) -> str:
+    """The one spelling used on the site for a state; unknown names are only trimmed."""
+    return _LOOKUP.get(_key(name), name.strip())
+
+
+# Words that mark a street, a locality or a building rather than a town.
+NOT_A_TOWN = {
+    "road", "rd", "marg", "path", "street", "lane", "colony", "sector", "campus", "block", "post", "via",
+    "near", "opp", "bypass", "highway", "phase", "enclave", "area", "chowk", "complex", "building", "floor",
+    "plot", "nh", "institutional", "industrial", "tehsil", "tahsil", "taluk", "taluka", "mandal", "village",
+    "extension", "layout", "india",
+}
+DISTRICT_MARKER = re.compile(r"(?:\b(?:[Dd]ist|DIST)|(?<=[a-z])Dist)(?:t|rict|TT|RICT)?\b\.?[\s:.,-]*")
+STATE_KEYS = {_key(name) for name in STATES}
+
+
+def _strip_edge_names(text: str, names) -> str:
+    """Remove a state or country name stuck to either end of the text."""
+    for name in names:
+        low = text.lower()
+        if low.endswith(name.lower()) and len(text) > len(name):
+            text = text[: -len(name)]
+        elif low.startswith(name.lower()) and len(text) > len(name):
+            text = text[len(name):]
+    return text.strip(" .-")
+
+
+def city_from_address(address: str, state: str) -> str:
+    """The town named at the end of an address, or "" when the end of it is not clearly a town."""
+    state_name = canonical_state(state)
+    parts = [part.strip(" .-") for part in re.split(r"[,;\n]", address or "")]
+    parts = [part for part in parts if part]
+    while parts and (re.fullmatch(r"[\d\s\-]+", parts[-1]) or _key(canonical_state(parts[-1])) == _key(state_name)):
+        parts.pop()
+    if not parts:
+        return ""
+    candidate = re.sub(r"\([^)]*\)", "", parts[-1])
+    candidate = re.sub(r"[\s\-]*\d{5,6}$", "", candidate).strip(" .-")
+    markers = list(DISTRICT_MARKER.finditer(candidate))
+    if markers:  # keep the name after the last "Dist.", or before a trailing "District"
+        after = candidate[markers[-1].end():].strip(" .-")
+        candidate = after or candidate[: markers[-1].start()].strip(" .-")
+    candidate = _strip_edge_names(candidate, (state_name, "India"))
+    candidate = re.split(r"(?<=[a-z])(?=[A-Z])", candidate)[-1].strip(" .-")  # "Ajmer RoadJaipur" -> "Jaipur"
+    words = candidate.split()
+    half = len(words) // 2
+    if len(words) % 2 == 0 and words[:half] == words[half:]:  # "Indore Indore"
+        candidate = " ".join(words[:half])
+    if _key(candidate) in STATE_KEYS or len(candidate.split()) > 3:
+        return ""
+    if not re.fullmatch(r"[A-Za-z][A-Za-z '-]{1,28}[A-Za-z]", candidate):
+        return ""
+    if set(re.findall(r"[a-z]+", candidate.lower())) & NOT_A_TOWN:
+        return ""
+    return candidate.title() if candidate.isupper() or candidate.islower() else candidate
