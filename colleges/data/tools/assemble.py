@@ -38,7 +38,7 @@ from django.utils.text import slugify  # noqa: E402
 from colleges.loader import COLUMNS, COVERABLE_FIELDS  # noqa: E402
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
-from places import canonical_state, city_from_address  # noqa: E402
+from places import canonical_state, city_from_address, streams_from_name  # noqa: E402
 
 JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
@@ -333,6 +333,7 @@ def add_ugc_universities(colleges):
         for field, value in (("name", name), ("state", state), ("city", city), ("ownership_type", ownership),
                              ("institution_type", institution_type), ("website", website)):
             college.set(field, value, UGC_URL)
+        college.streams, college.streams_url = streams_from_name(name), UGC_URL
         new += 1
     return new, listed
 

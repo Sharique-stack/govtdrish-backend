@@ -85,3 +85,29 @@ def city_from_address(address: str, state: str) -> str:
     if set(re.findall(r"[a-z]+", candidate.lower())) & NOT_A_TOWN:
         return ""
     return candidate.title() if candidate.isupper() or candidate.islower() else candidate
+
+
+# A word in a university's own name -> the site stream it names. Nothing else is inferred.
+NAME_STREAMS = (
+    ("Engineering", r"engineering|technology|technological|technical"),
+    ("Management", r"management|business"),
+    ("Medical", r"medical|medicine|health sciences?"),
+    ("Pharmacy", r"pharmacy|pharmaceutical\w*"),
+    ("Law", r"law|legal"),
+    ("Science", r"sciences?"),
+    ("Commerce", r"commerce"),
+    ("Arts", r"arts"),
+    ("IT", r"information technology|computer\w*"),
+    ("Hotel Management", r"hotel|hospitality"),
+)
+
+
+def streams_from_name(name: str) -> list:
+    """Streams a university's name states outright ("Law University" -> Law); [] for a general name."""
+    text = re.split(r"\(|\bformerly\b|\bnow known\b", name, flags=re.I)[0].lower()
+    found = []
+    for stream, words in NAME_STREAMS:
+        subject = text.replace("health sciences", " ").replace("health science", " ") if stream == "Science" else text
+        if re.search(rf"\b(?:{words})\b", subject):
+            found.append(stream)
+    return found
