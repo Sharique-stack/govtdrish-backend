@@ -12,6 +12,8 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 import os
 from pathlib import Path
 import dj_database_url
+
+# DEBUG is off unless the environment says DEBUG=True (set it locally, never on Render).
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,12 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-k!d#di9gi##a=+0342z+u+pdkv#l=e&f@@9c^2n3fr$s*z3e-b'
+# Read from the environment. The old key below was committed to a public repo; it is a
+# temporary fallback only until SECRET_KEY is set on Render, and must then be removed.
+SECRET_KEY = os.environ.get('SECRET_KEY') or 'django-insecure-k!d#di9gi##a=+0342z+u+pdkv#l=e&f@@9c^2n3fr$s*z3e-b'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['govtdrish-api.onrender.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -46,13 +47,13 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
 ROOT_URLCONF = 'core.urls'
@@ -137,12 +138,12 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # CORS CONFIGURATION
 # We allow the frontend (port 3000) to talk to this backend
 CORS_ALLOWED_ORIGINS = [
+    "https://collegeguidance.govtdrish.com",
+    "https://govtdrish-frontend.vercel.app",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
-# Allow all headers/methods for now
-CORS_ALLOW_ALL_ORIGINS = True 
-CORS_ALLOW_CREDENTIALS = True
+SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = not DEBUG
 # 4. STATIC FILES (For Admin Panel CSS)
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'

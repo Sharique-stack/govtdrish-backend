@@ -1,4 +1,4 @@
-from rest_framework import viewsets
+from rest_framework import mixins, permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -15,23 +15,12 @@ from .serializers import (
     AlumniSerializer
 )
 
-class LeadViewSet(viewsets.ModelViewSet):
+class LeadViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
+    """Public lead form endpoint: submit only. Staff read leads in Django admin."""
     queryset = Lead.objects.all()
     serializer_class = LeadSerializer
+    permission_classes = [permissions.AllowAny]  # the public form must still be able to submit
 
-    def create(self, request, *args, **kwargs):
-        # 🔍 DEBUG: Print the data we received
-        print("📥 Received Data:", request.data)
-        
-        serializer = self.get_serializer(data=request.data)
-        if not serializer.is_valid():
-            # ❌ DEBUG: Print why it failed
-            print("❌ Validation Errors:", serializer.errors) 
-            return Response(serializer.errors, status=400)
-            
-        self.perform_create(serializer)
-        return Response(serializer.data, status=201)
-        
 class CollegeViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = College.objects.all()
     lookup_field = 'slug'
@@ -93,10 +82,6 @@ class CollegeViewSet(viewsets.ReadOnlyModelViewSet):
             }
             for row in rows
         ])
-
-class LeadViewSet(viewsets.ModelViewSet):
-    queryset = Lead.objects.all()
-    serializer_class = LeadSerializer
 
 class ScholarshipViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Scholarship.objects.all()
