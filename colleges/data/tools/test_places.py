@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from places import canonical_state, city_from_address, confirmed_city, find_pin  # noqa: E402
+from places import canonical_state, city_from_address, confirmed_city, find_pin, pin_district  # noqa: E402
 
 
 class CanonicalStateTests(unittest.TestCase):
@@ -93,6 +93,18 @@ class ConfirmedCityTests(unittest.TestCase):
     def test_an_unknown_pin_gives_nothing(self):
         self.assertEqual(confirmed_city("Guwahati 999999", "999999", POSTAL), "")
         self.assertEqual(confirmed_city("Guwahati", "", POSTAL), "")
+
+
+class PinDistrictTests(unittest.TestCase):
+    def test_a_pin_in_one_district_gives_it(self):
+        postal = {"781022": [{"District": "Kamrup Metropolitan"}, {"District": "Kamrup Metropolitan"}]}
+        self.assertEqual(pin_district("781022", postal), "Kamrup Metropolitan")
+
+    def test_a_pin_spanning_districts_or_unknown_gives_nothing(self):
+        postal = {"111111": [{"District": "A"}, {"District": "B"}]}
+        self.assertEqual(pin_district("111111", postal), "")
+        self.assertEqual(pin_district("222222", postal), "")
+        self.assertEqual(pin_district("", postal), "")
 
 
 if __name__ == "__main__":

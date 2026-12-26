@@ -39,18 +39,20 @@ from colleges.loader import BANNED_WORD_RE, COLUMNS, COVERABLE_FIELDS  # noqa: E
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
 from moe_parse import parse_record  # noqa: E402
-from places import canonical_state, city_from_address, confirmed_city, find_pin, streams_from_name  # noqa: E402
+from places import canonical_state, city_from_address, confirmed_city, find_pin, pin_district, streams_from_name  # noqa: E402
 
 JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
 SEATS_URL = JOSAA_BASE + "seatmatrixinfo.aspx"
 UGC_URL = "https://www.ugc.gov.in/universitydetails/university"
+POSTAL_URL = "https://api.postalpincode.in/pincode/"
 MOE_URL = "https://data.gov.in/resource/list-all-colleges-2012-2013"
 
 TITLES = {
     ORCR_URL: "JoSAA opening and closing ranks archive",
     SEATS_URL: "JoSAA seat matrix, academic year 2026-27",
     UGC_URL: "UGC list of universities",
+    POSTAL_URL: "India Post pin-code directory (api.postalpincode.in)",
     MOE_URL: "Ministry of Education: list of all colleges, 2012-13 (data.gov.in)",
 }
 
@@ -213,6 +215,8 @@ def add_bihar(colleges, engineering):
         college = colleges.add("bihar", row["name"], url, city=row["city"])
         city = row["city"] or confirmed_city(row["address_as_listed"], find_pin(row["address_as_listed"]), POSTAL)
         college.set("city", city, url)
+        if not city:  # no town the pin confirms: the pin's district, from India Post, stands in
+            college.set("district", pin_district(find_pin(row["address_as_listed"]), POSTAL), POSTAL_URL)
         college.set("state", "Bihar", url)
         college.set("ownership_type", "Government", url)
         college.set("institution_type", "Affiliated college", url)
@@ -249,7 +253,10 @@ def add_nmc(colleges, rows):
             college.list_url = url
         present.setdefault(key, slug)
         college.set("name", name, url)
-        college.set("city", row["city"], url)
+        city = row["city"] or confirmed_city(row["address_as_listed"], find_pin(row["address_as_listed"]), POSTAL)
+        college.set("city", city, url)
+        if not city:  # no town the pin confirms: the pin's district, from India Post, stands in
+            college.set("district", pin_district(find_pin(row["address_as_listed"]), POSTAL), POSTAL_URL)
         college.set("state", state, url)
         college.set("ownership_type", ownership, url)
         college.set("institution_type", "Medical college", url)
@@ -346,6 +353,8 @@ def add_ugc_universities(colleges):
         college = colleges.by_slug[slug] = Candidate(slug, name)
         college.list_url = UGC_URL
         known[normalize_name(name)] = slug
+        if not city:
+            college.set("district", pin_district(find_pin(str(record.get("Zip") or "")) or find_pin(address), POSTAL), POSTAL_URL)
         for field, value in (("name", name), ("state", state), ("city", city), ("ownership_type", ownership),
                              ("institution_type", institution_type), ("website", website)):
             college.set(field, value, UGC_URL)
@@ -498,6 +507,7 @@ def main():
         SEATS_URL: retrieved("josaa", "seatmatrix"),
         UGC_URL: ugc_date,
         MOE_URL: retrieved("moe", "all-colleges-2012-13"),
+        POSTAL_URL: retrieved("postal", "pincodes"),
     }
     titles = dict(TITLES)
     for marker, source, pattern, title in (

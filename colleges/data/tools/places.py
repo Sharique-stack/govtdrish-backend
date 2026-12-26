@@ -144,3 +144,10 @@ def confirmed_city(address: str, pin: str, postal: dict) -> str:
             town = re.sub(r"\d+", "", part).strip(" .-")
             return town.title() if town.isupper() or town.islower() else town
     return ""
+
+
+def pin_district(pin: str, postal: dict) -> str:
+    """The district India Post gives for a pin code, when all its post offices agree; else ""."""
+    districts = {(office.get("District") or "").strip() for office in postal.get(pin) or []}
+    districts.discard("")
+    return districts.pop() if len(districts) == 1 else ""
