@@ -2,10 +2,11 @@ from rest_framework import mixins, permissions, viewsets
 from rest_framework.decorators import action
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from django.db.models import Q, Prefetch
+from django.db.models import Count, Q, Prefetch
 from .choices import GENDER_POOLS, QUOTAS, SEAT_TYPES
 from .models import College
-from .models import College, Course, Lead, Scholarship, Alumni
+from .models import College, Course, Lead, Scholarship, Alumni, Stream
+from .pagination import CollegePagination
 from .queries import ranked_colleges
 from .serializers import (
     CollegeListSerializer, 
@@ -24,15 +25,45 @@ class LeadViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
 class CollegeViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = College.objects.all()
     lookup_field = 'slug'
+    pagination_class = CollegePagination
 
     def get_queryset(self):
         queryset = ranked_colleges(College.objects.prefetch_related('rankings', 'streams'))
+        if self.action == 'list':
+            queryset = self.filter_colleges(queryset)
         if self.action == 'retrieve':
             queryset = queryset.prefetch_related(
                 'sources',
                 Prefetch('courses', queryset=Course.objects.prefetch_related('exams_accepted')),
             )
         return queryset
+
+    def filter_colleges(self, queryset):
+        params = self.request.query_params
+        if stream := params.get('stream', '').strip():
+            queryset = queryset.filter(streams__name__iexact=stream)
+        if state := params.get('state', '').strip():
+            queryset = queryset.filter(state__iexact=state)
+        if ownership := params.get('ownership', '').strip():
+            queryset = queryset.filter(ownership_type__iexact=ownership)
+        if text := params.get('q', '').strip()[:100]:
+            queryset = queryset.filter(
+                Q(name__icontains=text) | Q(city__icontains=text) | Q(state__icontains=text) | Q(slug__icontains=text)
+            )
+        return queryset.distinct()
+
+    @action(detail=False, url_path='facets')
+    def facets(self, request):
+        def counted(field):
+            rows = College.objects.exclude(**{field: ''}).values(field).annotate(count=Count('id')).order_by(field)
+            return [{'name': row[field], 'count': row['count']} for row in rows]
+
+        streams = Stream.objects.annotate(count=Count('colleges')).order_by('name')
+        return Response({
+            'states': counted('state'),
+            'ownerships': counted('ownership_type'),
+            'streams': [{'name': s.name, 'count': s.count} for s in streams],
+        })
 
     def get_serializer_class(self):
         if self.action == 'retrieve':
