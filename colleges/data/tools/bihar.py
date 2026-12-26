@@ -1,19 +1,13 @@
-"""Government engineering and medical colleges of Bihar, from official sources.
+"""Government engineering colleges of Bihar, from official sources.
 
 Usage: python -I bihar.py --out DIR
-Engineering: BCECEB UGEAC-2026 seat matrix PDF (bceceboard.bihar.gov.in).
-Medical:     NMC list of colleges teaching MBBS (nmc.org.in), government-managed
-             colleges in Bihar, plus the government dental college in the BCECEB
-             UGMAC-2026 seat matrix (the NMC list has no dental colleges).
-Writes bihar_engineering.csv and bihar_medical.csv (name, city, seats,
-ownership_as_listed, source_url; the medical file also has address_as_listed,
-and its NMC rows have no city because NMC's city field is unreliable) to DIR. Downloads are kept under
-colleges/data/raw/bihar/ (PDFs as downloaded; NMC JSON gzipped, with the
-principal/contact details of the per-college response left out).
+Source: BCECEB UGEAC-2026 seat matrix PDF (bceceboard.bihar.gov.in). Writes
+bihar_engineering.csv (name, city, seats, ownership_as_listed, source_url) to DIR.
+The PDF is kept under colleges/data/raw/bihar/. Medical colleges, Bihar's included,
+come from nmc.py.
 """
 import argparse
 import csv
-import json
 import re
 import sys
 from collections import Counter
@@ -28,12 +22,7 @@ import parsing  # noqa: E402
 
 BCECEB = "https://bceceboard.bihar.gov.in/"
 UGEAC_PDF = BCECEB + "pdf_Seat/UGEAC26_SM.pdf"
-UGMAC_PDF = BCECEB + "pdf_Seat/UGMAC26_SM_R1.pdf"
-NMC_LIST = "https://nmc.org.in/college-courses/list"
-NMC_DETAIL = "https://nmc.org.in/college-courses/detail/{}"
-NMC_PAGE = "https://nmc.org.in/page/information-desk-for-students-to-study-in-india-list-of-college-teaching-mbbs"
 MAX_PDF_BYTES = 10 * 1024 * 1024
-JSON_HEADERS = {"Accept": "application/json", "X-Requested-With": "XMLHttpRequest"}
 
 
 def download_pdf(session, url):
@@ -139,46 +128,9 @@ def parse_engineering(path):
              "ownership_as_listed": "GOVT.", "source_url": UGEAC_PDF} for r in rows]
 
 
-def parse_dental(path):
-    """Government dental college(s) on page 1 of the UGMAC seat matrix."""
-    pat = re.compile(r"^(?P<inst>.+?)\s+B\.D\.S\.\s+(?P<n>\d+)\s+\d+\s")
-    rows = []
-    for line in pdf_lines(path, pages=[1]):
-        m = pat.match(line)
-        if m:
-            name = clean(m["inst"])
-            rows.append({"name": name, "city": re.split(r"[.\s]+", name)[-1].title(), "seats": int(m["n"]),
-                         "ownership_as_listed": "Govt", "source_url": UGMAC_PDF})
-    return rows
-
-
-def fetch_nmc_bihar(session):
-    r = parsing.polite_get(session, NMC_LIST, params={"page": 1, "per_page": 100, "search": "Bihar"},
-                           headers=JSON_HEADERS)
-    j = r.json()
-    if j["pagination"]["last_page"] != 1:
-        raise RuntimeError("NMC list has more than one page; raise per_page")
-    parsing.save_html("bihar", "nmc-mbbs-search-bihar", r.text, ext="json")
-    colleges = [d for d in j["data"] if d["state_name"] == "Bihar" and d["course_name"] == "M.B.B.S."
-                and d["management_type"] == "Government"]
-    rows, details = [], []
-    for d in colleges:
-        det = parsing.polite_get(session, NMC_DETAIL.format(d["college_id"]), headers=JSON_HEADERS).json()["data"]
-        # keep the place details only; the response also carries named officials' phone numbers and emails
-        details.append({k: det.get(k) for k in ("id", "college_code", "college_name", "management_type",
-                                                "state_name", "address", "city", "pincode")})
-        # NMC's own "city" field is free text (it holds street names such as "Ashok Rajpath"), so city is
-        # left blank here and the address as NMC lists it is kept for whoever merges this file.
-        rows.append({"name": clean(d["college_name"]), "city": "", "seats": d["approved_seat"],
-                     "ownership_as_listed": d["management_type"], "source_url": NMC_PAGE,
-                     "address_as_listed": clean(det["address"])})
-    parsing.save_html("bihar", "nmc-mbbs-bihar-government-college-places", json.dumps(details, indent=1), ext="json")
-    return rows
-
-
-def write(path, rows, extra=()):
+def write(path, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, ["name", "city", "seats", "ownership_as_listed", "source_url", *extra], restval="")
+        w = csv.DictWriter(f, ["name", "city", "seats", "ownership_as_listed", "source_url"])
         w.writeheader()
         w.writerows(rows)
 
@@ -195,12 +147,6 @@ def main():
     eng = parse_engineering(eng_pdf)
     write(out / "bihar_engineering.csv", eng)
     print(f"bihar_engineering.csv: {len(eng)} government colleges, {sum(r['seats'] for r in eng)} seats ({eng_pdf.name})")
-
-    med_pdf = download_pdf(session, UGMAC_PDF)
-    nmc = fetch_nmc_bihar(session)
-    dental = parse_dental(med_pdf)
-    write(out / "bihar_medical.csv", nmc + dental, extra=["address_as_listed"])
-    print(f"bihar_medical.csv: {len(nmc)} government MBBS colleges (NMC) + {len(dental)} government dental (BCECEB {med_pdf.name})")
 
 
 if __name__ == "__main__":
