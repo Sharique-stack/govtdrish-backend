@@ -1,0 +1,32 @@
+name: Fetch Ministry of Education college list
+
+# Run by hand: Actions tab -> "Fetch Ministry of Education college list" -> Run workflow.
+# Needs a repository secret DATA_GOV_API_KEY (your free data.gov.in API key).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Download the list
+        env:
+          DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+        run: python -I colleges/data/tools/moe.py
+      - name: Save it on a branch
+        run: |
+          branch="data/moe-colleges-$(date +%Y-%m-%d)"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add colleges/data/raw/moe
+          git commit -m "Add the Ministry of Education college list (data.gov.in)"
+          git push origin "$branch"
