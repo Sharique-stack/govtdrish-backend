@@ -67,7 +67,7 @@ class CollegeListSerializer(serializers.ModelSerializer):
     class Meta:
         model = College
         fields = [
-            'id', 'name', 'slug', 'city', 'state', 'ownership_type', 'institution_type',
+            'id', 'name', 'slug', 'city', 'district', 'state', 'ownership_type', 'institution_type',
             'estd_year', 'streams', 'nirf_rank', 'nirf_list', 'nirf_year', 'has_cutoffs',
         ]
 

@@ -18,7 +18,7 @@ from .models import College, CollegeSource, Course, Cutoff, Exam, Ranking, Strea
 
 COLUMNS = {
     "colleges.csv": (
-        "slug", "name", "city", "state", "ownership_type", "institution_type",
+        "slug", "name", "city", "district", "state", "ownership_type", "institution_type",
         "estd_year", "website", "streams", "description",
     ),
     "sources.csv": ("slug", "url", "title", "covers", "checked"),
@@ -34,7 +34,7 @@ COLUMNS = {
         "source_url",
     ),
 }
-COVERABLE_FIELDS = ("name", "city", "state", "ownership_type", "institution_type", "estd_year", "website", "streams")
+COVERABLE_FIELDS = ("name", "city", "district", "state", "ownership_type", "institution_type", "estd_year", "website", "streams")
 AGGREGATOR_DOMAINS = ("collegedekho.com", "shiksha.com", "careers360.com", "collegedunia.com", "getmyuni.com")
 BANNED_DESCRIPTION_WORDS = ("premier", "renowned", "top")
 
@@ -249,11 +249,14 @@ def _validate_colleges(rows, ctx, errors):
         c = RowChecker(filename, line, row, errors)
         slug = c.slug()
         new = slug not in ctx.db_slugs
+        # A new college needs a city and an owner, unless the file gives its district instead.
+        full = new and not row.get("district", "").strip()
         values = {
             "name": c.text("name", max_length=200, required=True),
-            "city": c.text("city", max_length=100, required=new),
+            "city": c.text("city", max_length=100, required=full),
+            "district": c.text("district", max_length=100),
             "state": c.text("state", max_length=100, required=new),
-            "ownership_type": c.choice("ownership_type", OWNERSHIP_TYPES, required=new),
+            "ownership_type": c.choice("ownership_type", OWNERSHIP_TYPES, required=full),
             "institution_type": c.choice("institution_type", INSTITUTION_TYPES),
             "estd_year": c.integer("estd_year", 1800, ctx.this_year),
             "website": c.url("website", max_length=300),

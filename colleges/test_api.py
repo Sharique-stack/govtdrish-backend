@@ -8,14 +8,14 @@ from .testing import make_college, make_course, make_cutoff, make_ranking
 class ApiTests(TestCase):
     def test_list_keeps_old_fields_and_adds_new_ones(self):
         make_ranking(make_college(), rank=3)
-        item = self.client.get("/api/colleges/").json()[0]
+        item = self.client.get("/api/colleges/").json()["results"][0]
         self.assertLessEqual({"id", "name", "slug", "city", "state", "ownership_type", "nirf_rank", "institution_type",
                               "estd_year", "streams", "nirf_list", "nirf_year", "has_cutoffs"}, set(item))
         self.assertEqual((item["nirf_rank"], item["nirf_list"], item["nirf_year"]), (3, "Engineering", 2025))
 
     def test_unranked_college_gets_nulls_not_placeholders(self):
         make_college(estd_year=None)
-        item = self.client.get("/api/colleges/").json()[0]
+        item = self.client.get("/api/colleges/").json()["results"][0]
         self.assertEqual((item["nirf_rank"], item["nirf_list"], item["estd_year"], item["has_cutoffs"]), (None, None, None, False))
 
     def test_detail_has_null_cutoff_rank_and_no_embedded_cutoffs(self):
@@ -46,7 +46,7 @@ class ApiTests(TestCase):
         make_ranking(make_college(slug="a-college", name="A College"), rank=5)
         make_college(slug="b-college", name="B College")
         make_ranking(make_college(slug="c-college", name="C College"), rank=1)
-        self.assertEqual([i["slug"] for i in self.client.get("/api/colleges/").json()], ["c-college", "a-college", "b-college"])
+        self.assertEqual([i["slug"] for i in self.client.get("/api/colleges/").json()["results"]], ["c-college", "a-college", "b-college"])
 
     def test_list_query_count_does_not_grow_per_college(self):
         for n in range(5):

@@ -48,7 +48,7 @@ class CollegeViewSet(viewsets.ReadOnlyModelViewSet):
             queryset = queryset.filter(ownership_type__iexact=ownership)
         if text := params.get('q', '').strip()[:100]:
             queryset = queryset.filter(
-                Q(name__icontains=text) | Q(city__icontains=text) | Q(state__icontains=text) | Q(slug__icontains=text)
+                Q(name__icontains=text) | Q(city__icontains=text) | Q(district__icontains=text) | Q(state__icontains=text) | Q(slug__icontains=text)
             )
         return queryset.distinct()
 

@@ -26,9 +26,11 @@ class Exam(models.Model):
 class College(models.Model):
     name = models.CharField(max_length=200)
     slug = models.SlugField(max_length=120, unique=True)
-    city = models.CharField(max_length=100)
+    # A college from a list that names only a district has no city and no stated owner.
+    city = models.CharField(max_length=100, blank=True)
+    district = models.CharField(max_length=100, blank=True)
     state = models.CharField(max_length=100)
-    ownership_type = models.CharField(max_length=30, choices=as_choices(OWNERSHIP_TYPES))
+    ownership_type = models.CharField(max_length=30, blank=True, choices=as_choices(OWNERSHIP_TYPES))
     institution_type = models.CharField(max_length=40, blank=True, choices=as_choices(INSTITUTION_TYPES))
     estd_year = models.IntegerField(null=True, blank=True)
     website = models.URLField(max_length=300, blank=True)

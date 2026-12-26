@@ -35,27 +35,30 @@ django.setup()
 
 from django.utils.text import slugify  # noqa: E402
 
-from colleges.loader import COLUMNS, COVERABLE_FIELDS  # noqa: E402
+from colleges.loader import BANNED_WORD_RE, COLUMNS, COVERABLE_FIELDS  # noqa: E402
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
+from moe_parse import parse_record  # noqa: E402
 from places import canonical_state, city_from_address, confirmed_city, find_pin, streams_from_name  # noqa: E402
 
 JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
 SEATS_URL = JOSAA_BASE + "seatmatrixinfo.aspx"
 UGC_URL = "https://www.ugc.gov.in/universitydetails/university"
+MOE_URL = "https://data.gov.in/resource/list-all-colleges-2012-2013"
 
 TITLES = {
     ORCR_URL: "JoSAA opening and closing ranks archive",
     SEATS_URL: "JoSAA seat matrix, academic year 2026-27",
     UGC_URL: "UGC list of universities",
+    MOE_URL: "Ministry of Education: list of all colleges, 2012-13 (data.gov.in)",
 }
 
 # The seat matrix is the 2026-27 page; the newest rank archive is 2025.
 SEATS_ACADEMIC_YEAR = "2026-27"
 CUTOFF_YEAR = 2025
 
-REQUIRED_FIELDS = ("name", "city", "state", "ownership_type")
+REQUIRED_FIELDS = ("name", "city", "state", "ownership_type")  # unless the college has a district
 
 # NMC management type -> ownership_type
 NMC_OWNERSHIP = {"Government": "Government", "Private": "Private", "Trust": "Private"}
@@ -112,6 +115,7 @@ def retrieved(source, pattern):
 
 
 def cut_slug(slug):
+    slug = re.sub(r"-+", "-", slug.replace("_", "-")).strip("-")
     if len(slug) <= MAX_SLUG:
         return slug
     return slug[:MAX_SLUG + 1].rsplit("-", 1)[0]
@@ -143,6 +147,7 @@ class Candidate:
         self.streams = []
         self.streams_url = ""
         self.list_url = ""
+        self.university = ""
         self.set("name", name, "")
 
     def set(self, field, value, url, *, override=False):
@@ -349,6 +354,42 @@ def add_ugc_universities(colleges):
     return new, listed
 
 
+def moe_records():
+    paths = sorted((DATA_DIR / "raw" / "moe").glob("*all-colleges-2012-13.json.gz"))
+    return json.loads(gzip.decompress(paths[-1].read_bytes())) if paths else []
+
+
+def add_moe_colleges(colleges):
+    """Colleges from the Ministry of Education list that are not already present (same normalized
+    name and state). They carry a district, no city and no owner. Returns (new, already listed)."""
+    present = {(normalize_name(c.get("name")), c.get("state")) for c in colleges.by_slug.values()}
+    parsed = [row for row in map(parse_record, moe_records()) if row]
+    parsed.sort(key=lambda row: (row["college_id"], row["name"]))  # stable slugs from run to run
+    new = listed = 0
+    for row in parsed:
+        key = (normalize_name(row["name"]), row["state"])
+        if key in present:
+            listed += 1
+            continue
+        if len(row["name"]) > 200:  # does not fit the name column; left for a person to shorten
+            continue
+        slug = base_slug(row["name"])
+        for suffix in (row["district"], f"c{row['college_id']}"):
+            if slug in colleges.by_slug:
+                slug = cut_slug(f"{base_slug(row['name'])[:100]}-{slugify(suffix)}")
+        if slug in colleges.by_slug:
+            raise SystemExit(f"slug collision on {slug!r} for {row['name']!r}")
+        college = colleges.by_slug[slug] = Candidate(slug, row["name"])
+        college.list_url = MOE_URL
+        college.university = row["university"]
+        college.set("name", row["name"], MOE_URL)
+        for field in ("district", "state", "institution_type"):
+            college.set(field, row[field], MOE_URL)
+        present.add(key)
+        new += 1
+    return new, listed
+
+
 def apply_base_facts(colleges, facts):
     """Researched facts override list values and carry their own source."""
     titles, checked, seen = {}, {}, set()
@@ -448,6 +489,7 @@ def main():
     medical, medical_matched = add_nmc(colleges, read_csv(args.work / "nmc_medical.csv"))
     apply_ugc(colleges, read_csv(args.work / "ugc_universities.csv"))
     universities_new, universities_listed = add_ugc_universities(colleges)
+    moe_new, moe_listed = add_moe_colleges(colleges)
     fact_titles, fact_checked = apply_base_facts(colleges, read_csv(args.base_facts))
 
     ugc_date = retrieved("ugc", "universities")
@@ -455,6 +497,7 @@ def main():
         ORCR_URL: retrieved("josaa", "orcr-"),
         SEATS_URL: retrieved("josaa", "seatmatrix"),
         UGC_URL: ugc_date,
+        MOE_URL: retrieved("moe", "all-colleges-2012-13"),
     }
     titles = dict(TITLES)
     for marker, source, pattern, title in (
@@ -472,7 +515,8 @@ def main():
 
     written, held, college_rows, source_rows = set(), [], [], []
     for slug, college in sorted(colleges.by_slug.items()):
-        missing = [field for field in REQUIRED_FIELDS if not college.get(field)]
+        required = ("name", "state") if college.get("district") else REQUIRED_FIELDS
+        missing = [field for field in required if not college.get(field)]
         if missing:
             held.append({"slug": slug, "name": college.get("name"), "missing_fields": "|".join(missing),
                          "candidate_source_url": college.list_url})
@@ -482,7 +526,12 @@ def main():
         row = {field: college.get(field) for field in COVERABLE_FIELDS if field != "streams"}
         row.update(slug=slug, streams="|".join(college.streams),
                    description=describe(row["name"], row["institution_type"], row["ownership_type"],
-                                        row["city"], row["state"], int(estd) if estd else None, None))
+                                        row["city"], row["state"], int(estd) if estd else None, None,
+                                        district=row["district"]))
+        if college.university and row["institution_type"] == "Affiliated college":
+            row["description"] += f" It is listed as affiliated to {college.university}."
+        if BANNED_WORD_RE.search(row["description"]):  # a college whose own name has such a word
+            row["description"] = ""
         college_rows.append(row)
 
         covers = {}
@@ -514,6 +563,7 @@ def main():
 
     print(f"candidate colleges: {len(colleges.by_slug)}; written: {len(college_rows)}; "
           f"held for research: {len(held)} (see {args.work / 'needs_research.csv'})")
+    print(f"Ministry of Education colleges: {moe_new} new, {moe_listed} already listed")
     print(f"UGC universities: {universities_new} new, {universities_listed} already listed")
     print(f"NMC medical colleges: {len(medical)}; already listed elsewhere: {medical_matched}; "
           f"written: {len({c.slug for c, _ in medical} & written)}")

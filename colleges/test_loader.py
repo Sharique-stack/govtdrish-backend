@@ -154,3 +154,43 @@ class LoaderTests(TestCase):
     def test_course_row_without_source_is_rejected(self):
         dataset = valid_dataset(); dataset["courses.csv"][0]["source_url"] = ""
         self.assertTrue(self.errors_mention(dataset, "source_url"))
+
+
+class DistrictOnlyCollegeTests(TestCase):
+    load = LoaderTests.load
+    errors_mention = LoaderTests.errors_mention
+
+    """Colleges from the Ministry list name a district and state, with no city or owner."""
+
+    def directory_dataset(self):
+        dataset = valid_dataset()
+        dataset["colleges.csv"] = [{
+            "slug": "aazad-college", "name": "Aazad College of Education", "district": "Prakasam",
+            "state": "Andhra Pradesh", "institution_type": "Affiliated college",
+        }]
+        dataset["sources.csv"] = [{
+            "slug": "aazad-college", "url": "https://data.gov.in/resource/list-all-colleges-2012-2013",
+            "title": "List of all colleges 2012-13", "checked": "2026-12-26",
+            "covers": "name|district|state|institution_type",
+        }]
+        dataset["rankings.csv"] = dataset["courses.csv"] = dataset["cutoffs.csv"] = []
+        return dataset
+
+    def test_a_district_stands_in_for_city_and_owner(self):
+        report = self.load(self.directory_dataset())
+        self.assertEqual(report.errors, [])
+        college = College.objects.get(slug="aazad-college")
+        self.assertEqual((college.city, college.district, college.ownership_type), ("", "Prakasam", ""))
+
+    def test_without_a_district_city_and_owner_are_still_required(self):
+        dataset = self.directory_dataset(); dataset["colleges.csv"][0]["district"] = ""
+        self.assertTrue(self.errors_mention(dataset, "city"))
+        self.assertTrue(self.errors_mention(dataset, "ownership_type"))
+
+    def test_a_district_must_be_covered_by_a_source(self):
+        dataset = self.directory_dataset(); dataset["sources.csv"][0]["covers"] = "name|state|institution_type"
+        self.assertTrue(self.errors_mention(dataset, "district"))
+
+    def test_the_state_is_always_required(self):
+        dataset = self.directory_dataset(); dataset["colleges.csv"][0]["state"] = ""
+        self.assertTrue(self.errors_mention(dataset, "state"))

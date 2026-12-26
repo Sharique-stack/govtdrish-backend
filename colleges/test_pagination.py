@@ -16,10 +16,9 @@ class PaginationTests(TestCase):
         for n in range(5):
             make_college(slug=f"college-{n}", name=f"College {n}", city="Patna", state="Bihar")
 
-    def test_no_page_parameters_still_returns_the_plain_list(self):
+    def test_the_list_is_always_a_page_even_without_parameters(self):
         body = self.client.get("/api/colleges/").json()
-        self.assertIsInstance(body, list)
-        self.assertEqual(len(body), 5)
+        self.assertEqual((body["count"], len(body["results"])), (5, 5))
 
     def test_page_size_returns_a_page_with_links_and_a_total(self):
         body = self.client.get("/api/colleges/?page_size=2").json()
@@ -63,8 +62,7 @@ class FilterTests(TestCase):
 
     def slugs(self, query):
         body = self.client.get(f"/api/colleges/?{query}").json()
-        items = body["results"] if isinstance(body, dict) else body
-        return [c["slug"] for c in items]
+        return [c["slug"] for c in body["results"]]
 
     def test_stream_filter(self):
         self.assertEqual(self.slugs("stream=Medical"), ["patna-med"])

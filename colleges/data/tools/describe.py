@@ -18,7 +18,7 @@ OWNERSHIP_PREFIXED = ("Affiliated college", "Standalone institute", "Medical col
 
 
 def describe(name: str, institution_type: str, ownership_type: str, city: str, state: str,
-             estd_year: int | None, primary_ranking: tuple[str, int, int] | None) -> str:
+             estd_year: int | None, primary_ranking: tuple[str, int, int] | None, district: str = "") -> str:
     """primary_ranking is (list, year, rank)."""
     phrase = TYPE_PHRASES.get(institution_type, "")
     if phrase and institution_type in OWNERSHIP_PREFIXED and ownership_type:
@@ -28,7 +28,7 @@ def describe(name: str, institution_type: str, ownership_type: str, city: str, s
     if phrase:
         article = "an" if phrase[0].lower() in "aeiou" else "a"
         clause = f"{article} {phrase}"
-    place = ", ".join(part for part in (city, state) if part)
+    place = ", ".join(part for part in (city or (f"{district} district" if district else ""), state) if part)
     if place:
         clause = f"{clause} in {place}".strip()
 

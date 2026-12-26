@@ -27,9 +27,9 @@ class CourseInline(admin.TabularInline):
 
 @admin.register(College)
 class CollegeAdmin(admin.ModelAdmin):
-    list_display = ('name', 'city', 'state', 'ownership_type', 'institution_type')
+    list_display = ('name', 'city', 'district', 'state', 'ownership_type', 'institution_type')
     list_filter = ('state', 'ownership_type', 'institution_type', 'streams')
-    search_fields = ('name', 'city', 'slug')
+    search_fields = ('name', 'city', 'district', 'slug')
     filter_horizontal = ('streams',)
     prepopulated_fields = {'slug': ('name',)}
     inlines = [CollegeSourceInline, RankingInline, CourseInline]
