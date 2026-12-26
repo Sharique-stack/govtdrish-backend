@@ -4,7 +4,7 @@ Usage (backend venv, because the column lists come from colleges.loader):
     python -I colleges/data/tools/assemble.py --work DIR
 
 Inputs: josaa_orcr.csv, josaa_seats.csv, ugc_universities.csv, bihar_engineering.csv
-and bihar_medical.csv in DIR; matches.csv (source, source_name, slug), base_facts.csv
+and nmc_medical.csv (every state's government medical colleges, Bihar's included) in DIR; matches.csv (source, source_name, slug), base_facts.csv
 (slug, field, value, source_url, source_title, checked) and josaa_unmatched_review.csv
 beside this script. Every written value comes from one of these files.
 
@@ -16,6 +16,7 @@ import csv
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -184,23 +185,72 @@ def add_josaa(colleges, orcr, seats):
     return found
 
 
-def add_bihar(colleges, engineering, medical):
-    for rows, institution_type, stream in ((engineering, "Affiliated college", "Engineering"),
-                                           (medical, "Medical college", "Medical")):
-        for row in rows:
-            url = row["source_url"]
-            # The UGMAC matrix supplies only Patna Dental College; the batch's scope is government
-            # medical colleges, and a dental college must not be described as one.
-            if "UGMAC" in url:
-                continue
-            if not row["ownership_as_listed"].lower().startswith("gov"):
-                raise SystemExit(f"unexpected ownership {row['ownership_as_listed']!r} for {row['name']!r}")
-            college = colleges.add("bihar", row["name"], url, city=row["city"])
-            college.set("city", row["city"], url)
-            college.set("state", "Bihar", url)
-            college.set("ownership_type", "Government", url)
-            college.set("institution_type", institution_type, url)
-            college.streams, college.streams_url = [stream], url
+def add_bihar(colleges, engineering):
+    for row in engineering:
+        url = row["source_url"]
+        if not row["ownership_as_listed"].lower().startswith("gov"):
+            raise SystemExit(f"unexpected ownership {row['ownership_as_listed']!r} for {row['name']!r}")
+        college = colleges.add("bihar", row["name"], url, city=row["city"])
+        college.set("city", row["city"], url)
+        college.set("state", "Bihar", url)
+        college.set("ownership_type", "Government", url)
+        college.set("institution_type", "Affiliated college", url)
+        college.streams, college.streams_url = ["Engineering"], url
+
+
+def add_nmc(colleges, rows):
+    """Government medical colleges. Returns (candidate, row) pairs and the number already listed.
+
+    A college is the same as one already present only if both the normalized name and the
+    state agree (or matches.csv says so); many states have a "Government Medical College".
+    """
+    present = {(normalize_name(c.get("name")), c.get("state")): slug for slug, c in colleges.by_slug.items()}
+    added, matched = [], 0
+    for row in rows:
+        name, state, url = clean(row["college_name"]), row["state"], row["source_url"]
+        if row["management_type"] != "Government":
+            raise SystemExit(f"unexpected management type {row['management_type']!r} for {name!r}")
+        key = (normalize_name(name), state)
+        slug = colleges.matches.get(("nmc", name)) or present.get(key)
+        if slug in colleges.by_slug:
+            matched += 1
+        elif slug is None:
+            slug = base_slug(name)
+            for suffix in (row["city"], state):
+                if slug in colleges.by_slug and suffix:
+                    slug = cut_slug(slugify(f"{base_slug(name)} {suffix}"))
+            if slug in colleges.by_slug:
+                raise SystemExit(f"slug collision on {slug!r} for {name!r}: settle it in matches.csv")
+        college = colleges.by_slug.get(slug)
+        if college is None:
+            college = colleges.by_slug[slug] = Candidate(slug, name)
+            college.list_url = url
+        present.setdefault(key, slug)
+        college.set("name", name, url)
+        college.set("city", row["city"], url)
+        college.set("state", state, url)
+        college.set("ownership_type", "Government", url)
+        college.set("institution_type", "Medical college", url)
+        year = row["inception_year"]
+        if year.isdigit() and 1800 <= int(year) <= date.today().year:
+            college.set("estd_year", year, url)
+        college.streams, college.streams_url = ["Medical"], url
+        added.append((college, row))
+    return added, matched
+
+
+def mbbs_courses(added):
+    courses = {}
+    for college, row in added:
+        seats = row["approved_seat"]
+        if college.slug in courses:  # NMC lists the college twice: the seat figure would be a guess
+            if courses[college.slug]["seats"] != seats:
+                raise SystemExit(f"two seat figures for {college.slug!r}: settle it in matches.csv")
+        courses[college.slug] = {
+            "slug": college.slug, "course_name": "MBBS", "seats": seats if seats.isdigit() and int(seats) else "",
+            "exams": "NEET-UG", "source_url": row["source_url"],
+        }
+    return list(courses.values())
 
 
 def apply_ugc(colleges, ugc):
@@ -314,8 +364,8 @@ def main():
     colleges = Colleges({(row["source"], clean(row["source_name"])): row["slug"]
                          for row in read_csv(args.matches)})
     institutes = add_josaa(colleges, orcr, seats)
-    add_bihar(colleges, read_csv(args.work / "bihar_engineering.csv"),
-              read_csv(args.work / "bihar_medical.csv"))
+    add_bihar(colleges, read_csv(args.work / "bihar_engineering.csv"))
+    medical, medical_matched = add_nmc(colleges, read_csv(args.work / "nmc_medical.csv"))
     apply_ugc(colleges, read_csv(args.work / "ugc_universities.csv"))
     fact_titles, fact_checked = apply_base_facts(colleges, read_csv(args.base_facts))
 
@@ -328,7 +378,7 @@ def main():
     titles = dict(TITLES)
     for marker, source, pattern, title in (
         ("UGEAC", "bihar", "UGEAC", "BCECEB UGEAC 2026 seat matrix"),
-        ("nmc.org.in", "bihar", "nmc-mbbs", "NMC list of colleges teaching MBBS"),
+        ("nmc.org.in", "nmc", "nmc-mbbs", "NMC list of colleges teaching MBBS"),
     ):
         for college in colleges.by_slug.values():
             if marker in college.list_url:
@@ -362,6 +412,7 @@ def main():
             })
 
     courses, cutoffs = josaa_courses(orcr, seats, read_csv(TOOLS_DIR / "josaa_unmatched_review.csv"), institutes)
+    courses += mbbs_courses(medical)
     courses = sorted((row for row in courses if row["slug"] in written),
                      key=lambda row: (row["slug"], row["course_name"]))
     for row in courses:
@@ -378,6 +429,8 @@ def main():
 
     print(f"candidate colleges: {len(colleges.by_slug)}; written: {len(college_rows)}; "
           f"held for research: {len(held)} (see {args.work / 'needs_research.csv'})")
+    print(f"NMC government medical colleges: {len(medical)}; already listed elsewhere: {medical_matched}; "
+          f"written: {len({c.slug for c, _ in medical} & written)}")
     print(f"sources: {len(source_rows)}; rankings: 0 (no NIRF files); "
           f"courses: {len(courses)}; cutoffs: {len(cutoffs)}")
 
