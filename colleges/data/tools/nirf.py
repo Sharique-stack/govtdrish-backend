@@ -55,6 +55,14 @@ def tidy_name(name: str) -> str:
     return re.sub(r"\s+", " ", name.replace("`", "'")).strip(" ,")
 
 
+def tidy_city(city: str) -> str:
+    """NIRF's city without a trailing district and not in capitals; "" for the form's own placeholder."""
+    town = tidy_name(re.sub(r",[^,]*\bdistrict\b.*$", "", city, flags=re.I))
+    if town.lower() == "select city":
+        return ""
+    return town.title() if town.isupper() else town
+
+
 def loose_key(name: str, places) -> str:
     """A name reduced for matching: lower case, '&' as 'and', no brackets or leading 'the', and no
     trailing place (a comma-separated part, or last words, that are in `places`)."""

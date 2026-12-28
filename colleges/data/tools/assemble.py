@@ -38,9 +38,9 @@ from django.utils.text import slugify  # noqa: E402
 from colleges.loader import BANNED_WORD_RE, COLUMNS, COVERABLE_FIELDS  # noqa: E402
 from describe import describe  # noqa: E402
 from parsing import match_key, normalize_name, parse_duration_years  # noqa: E402
-from nirf import loose_key, read_all as read_nirf, tidy_name  # noqa: E402
+from nirf import loose_key, read_all as read_nirf, tidy_city, tidy_name  # noqa: E402
 from moe_parse import parse_record  # noqa: E402
-from places import canonical_state, city_from_address, confirmed_city, find_pin, pin_district, streams_from_name  # noqa: E402
+from places import canonical_state, city_from_address, confirmed_city, district_from_address, find_pin, pin_district, streams_from_name  # noqa: E402
 
 JOSAA_BASE = "https://josaa.admissions.nic.in/applicant/seatmatrix/"
 ORCR_URL = JOSAA_BASE + "openingclosingrankarchieve.aspx"
@@ -342,8 +342,10 @@ def add_ugc_universities(colleges):
                 colleges.by_slug[slug].set("website", website, UGC_URL)
             continue
         address = ", ".join(clean(record.get(key)) for key in ("address", "address1", "address2") if record.get(key))
-        city = city_from_address(address, state) or confirmed_city(
-            address, find_pin(str(record.get("Zip") or "")) or find_pin(address), POSTAL)
+        city = city_from_address(address, state)
+        named_district = "" if city else district_from_address(address, state)
+        if not city and not named_district:
+            city = confirmed_city(address, find_pin(str(record.get("Zip") or "")) or find_pin(address), POSTAL)
         slug = base_slug(name)
         for suffix in (city, state):
             if slug in colleges.by_slug and suffix:
@@ -355,7 +357,9 @@ def add_ugc_universities(colleges):
         college = colleges.by_slug[slug] = Candidate(slug, name)
         college.list_url = UGC_URL
         known[normalize_name(name)] = slug
-        if not city:
+        if named_district:
+            college.set("district", named_district, UGC_URL)
+        elif not city:
             college.set("district", pin_district(find_pin(str(record.get("Zip") or "")) or find_pin(address), POSTAL), POSTAL_URL)
         for field, value in (("name", name), ("state", state), ("city", city), ("ownership_type", ownership),
                              ("institution_type", institution_type), ("website", website)):
@@ -582,7 +586,7 @@ def main():
     universities_new, universities_listed = add_ugc_universities(colleges)
     moe_new, moe_listed = add_moe_colleges(colleges)
     fact_titles, fact_checked = apply_base_facts(colleges, read_csv(args.base_facts))
-    nirf_rows = read_nirf(NIRF_DIR)
+    nirf_rows = [{**row, "city": tidy_city(row["city"])} for row in read_nirf(NIRF_DIR)]
     rankings, nirf_new, nirf_matched = add_nirf(colleges, nirf_rows)
 
     ugc_date = retrieved("ugc", "universities")

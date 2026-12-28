@@ -44,12 +44,16 @@ NOT_A_TOWN = {
 }
 DISTRICT_MARKER = re.compile(r"(?:\b(?:[Dd]ist|DIST)|(?<=[a-z])Dist)(?:t|rict|TT|RICT)?\b\.?[\s:.,-]*")
 STATE_KEYS = {_key(name) for name in STATES}
+COMPASS = {"north", "south", "east", "west"}
+REGIONS = {"btr"}  # Bodoland Territorial Region: larger than a town
 
 
 def _strip_edge_names(text: str, names) -> str:
     """Remove a state or country name stuck to either end of the text."""
     for name in names:
         low = text.lower()
+        if re.search(r"(?:^|[^A-Z])New Delhi$", text) and name == "Delhi":
+            return "New Delhi"
         if low.endswith(name.lower()) and len(text) > len(name):
             text = text[: -len(name)]
         elif low.startswith(name.lower()) and len(text) > len(name):
@@ -62,12 +66,14 @@ def city_from_address(address: str, state: str) -> str:
     state_name = canonical_state(state)
     parts = [part.strip(" .-") for part in re.split(r"[,;\n]", address or "")]
     parts = [part for part in parts if part]
-    while parts and (re.fullmatch(r"[\d\s\-]+", parts[-1]) or _key(canonical_state(parts[-1])) == _key(state_name)):
+    while parts and (re.fullmatch(r"[\d\s\-]+", parts[-1]) or _key(canonical_state(parts[-1])) == _key(state_name)
+                     or _key(parts[-1]) in REGIONS):
         parts.pop()
     if not parts:
         return ""
     candidate = re.sub(r"\([^)]*\)", "", parts[-1])
     candidate = re.sub(r"[\s\-]*\d{5,6}$", "", candidate).strip(" .-")
+    candidate = _strip_edge_names(candidate, (state_name, "India"))
     markers = list(DISTRICT_MARKER.finditer(candidate))
     if markers:  # keep the name after the last "Dist.", or before a trailing "District"
         after = candidate[markers[-1].end():].strip(" .-")
@@ -78,6 +84,8 @@ def city_from_address(address: str, state: str) -> str:
     half = len(words) // 2
     if len(words) % 2 == 0 and words[:half] == words[half:]:  # "Indore Indore"
         candidate = " ".join(words[:half])
+    if _key(candidate) in COMPASS:  # "South Sikkim" is a district: see district_from_address
+        return ""
     if _key(candidate) in STATE_KEYS or len(candidate.split()) > 3:
         return ""
     if not re.fullmatch(r"[A-Za-z][A-Za-z '-]{1,28}[A-Za-z]", candidate):
@@ -85,6 +93,13 @@ def city_from_address(address: str, state: str) -> str:
     if set(re.findall(r"[a-z]+", candidate.lower())) & NOT_A_TOWN:
         return ""
     return candidate.title() if candidate.isupper() or candidate.islower() else candidate
+
+
+def district_from_address(address: str, state: str) -> str:
+    """The district when an address ends with one named after its state ("South Sikkim"), else ""."""
+    name = re.escape(canonical_state(state))
+    found = re.findall(rf"((?:North|South|East|West) {name})(?:{name})?[\s,.-]*(?:\d{{6}}|\([^)]*\))?[\s,.]*$", address or "")
+    return found[-1] if found else ""
 
 
 # A word in a university's own name -> the site stream it names. Nothing else is inferred.

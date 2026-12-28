@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from places import canonical_state, city_from_address, confirmed_city, find_pin, pin_district  # noqa: E402
+from places import canonical_state, city_from_address, confirmed_city, district_from_address, find_pin, pin_district  # noqa: E402
 
 
 class CanonicalStateTests(unittest.TestCase):
@@ -53,6 +53,25 @@ class CityFromAddressTests(unittest.TestCase):
         self.assertEqual(city_from_address("X, Baridua Dist. Ri-Bhoi", "Meghalaya"), "Ri-Bhoi")
         self.assertEqual(city_from_address("X, Abu RoadDistrict - Sirohi", "Rajasthan"), "Sirohi")
         self.assertEqual(city_from_address("X, Imphal East District", "Manipur"), "Imphal East")
+
+    def test_new_delhi_keeps_both_words(self):
+        self.assertEqual(city_from_address("Hamdard Nagar, New Delhi ", "Delhi"), "New Delhi")
+        self.assertEqual(city_from_address("Maidan Garhi,New Delhi, Delhi", "Delhi"), "New Delhi")
+
+    def test_a_district_named_after_the_state_is_not_a_town(self):
+        for address, state in (("Damthang, Namchi, South Sikkim", "Sikkim"), ("Tadong, GangtokEast Sikkim", "Sikkim"),
+                               ("SingtamDist.- East Sikkim", "Sikkim"), ("Airport Road, South Goa ", "Goa")):
+            self.assertEqual(city_from_address(address, state), "")
+        self.assertEqual(district_from_address("Damthang, Namchi, South Sikkim,", "Sikkim"), "South Sikkim")
+        self.assertEqual(district_from_address("Tadong, GangtokEast Sikkim", "Sikkim"), "East Sikkim")
+        self.assertEqual(district_from_address("Dentam, District West Sikkim (Gyalshing)", "Sikkim"), "West Sikkim")
+        self.assertEqual(district_from_address("Kaluk, West SikkimSikkim-737121", "Sikkim"), "West Sikkim")
+        self.assertEqual(district_from_address("Tadong, Gangtok, Sikkim", "Sikkim"), "")
+        self.assertEqual(district_from_address("Janpath, New Delhi", "Delhi"), "")
+
+    def test_a_region_or_a_glued_district_gives_the_town(self):
+        self.assertEqual(city_from_address("Kokrajhar, BTR, ", "Assam"), "Kokrajhar")
+        self.assertEqual(city_from_address("Serkkadu, VelloreVellore DistrictTamil Nadu", "Tamil Nadu"), "Vellore")
 
     def test_a_state_name_or_a_locality_is_not_a_town(self):
         self.assertEqual(city_from_address("X, ChhattisgarhChhattisgarh", "Chhattisgarh"), "")

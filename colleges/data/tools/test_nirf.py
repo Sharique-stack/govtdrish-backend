@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nirf import loose_key, parse_page, read_all, tidy_name  # noqa: E402
+from nirf import loose_key, parse_page, read_all, tidy_city, tidy_name  # noqa: E402
 
 ROW = (
     '<tr><td>{id}</td><td>{name}<div style="float:right;"><a href="https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/{id}.pdf">pdf</a></div>'
@@ -77,6 +77,14 @@ class LooseKeyTests(unittest.TestCase):
 
     def test_a_name_that_is_only_a_place_is_kept(self):
         self.assertEqual(loose_key("Manipal", {"manipal"}), "manipal")
+
+
+class TidyCityTests(unittest.TestCase):
+    def test_capitals_districts_and_the_placeholder(self):
+        self.assertEqual(tidy_city("PUDUCHERRY"), "Puducherry")
+        self.assertEqual(tidy_city("Kelambakkam, Chengalpattu District"), "Kelambakkam")
+        self.assertEqual(tidy_city("Select City"), "")
+        self.assertEqual(tidy_city("New Delhi"), "New Delhi")
 
 
 class TidyNameTests(unittest.TestCase):
