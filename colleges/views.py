@@ -34,6 +34,7 @@ class CollegeViewSet(viewsets.ReadOnlyModelViewSet):
         if self.action == 'retrieve':
             queryset = queryset.prefetch_related(
                 'sources',
+                'photos', 'placements', 'facts',
                 Prefetch('courses', queryset=Course.objects.prefetch_related('exams_accepted')),
             )
         return queryset

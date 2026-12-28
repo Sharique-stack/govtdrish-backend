@@ -12,6 +12,14 @@ NIRF_LISTS = ("Engineering", "Management", "Medical", "Pharmacy", "Law", "Univer
 
 FEE_PERIODS = ("per year", "per semester", "whole programme")
 
+# What a CollegeFact can state. Each fact holds one value and the page it was read on.
+FACT_KINDS = ("Phone", "Email", "Address", "Hostel", "Hostel fee", "NAAC grade")
+NAAC_GRADES = ("A++", "A+", "A", "B++", "B+", "B", "C")
+
+# The only terms under which a photo may be shown. The first four are free licences.
+OPEN_LICENCES = ("CC BY", "CC BY-SA", "CC0", "Public domain")
+PHOTO_LICENCES = OPEN_LICENCES + ("Permission from the college", "Our own photo")
+
 COUNSELLINGS = ("JoSAA",)
 
 QUOTAS = ("AI", "HS", "OS", "GO", "JK", "LA")

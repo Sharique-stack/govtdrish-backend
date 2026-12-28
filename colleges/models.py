@@ -1,8 +1,9 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 from .choices import (
-    COUNSELLINGS, FEE_PERIODS, GENDER_POOLS, INSTITUTION_TYPES, NIRF_LISTS,
-    OWNERSHIP_TYPES, QUOTAS, SEAT_TYPES, as_choices,
+    COUNSELLINGS, FACT_KINDS, FEE_PERIODS, GENDER_POOLS, INSTITUTION_TYPES, NIRF_LISTS,
+    OPEN_LICENCES, OWNERSHIP_TYPES, PHOTO_LICENCES, QUOTAS, SEAT_TYPES, as_choices,
 )
 
 
@@ -82,6 +83,89 @@ class Ranking(models.Model):
 
     def __str__(self):
         return f"{self.college} - {self.framework} {self.list_name} {self.year}: {self.rank}"
+
+
+def photo_problems(image_url, page_url, licence, licence_url):
+    """Why a photo may not be shown, as messages; an empty list when it may."""
+    problems = []
+    if not image_url.startswith("https://"):
+        problems.append("image_url must start with https://")
+    if licence in OPEN_LICENCES and not page_url:
+        problems.append("page_url is required for a photo under an open licence")
+    if licence in ("CC BY", "CC BY-SA") and not licence_url:
+        problems.append(f"licence_url is required for {licence}")
+    return problems
+
+
+class CollegePhoto(models.Model):
+    """A photo we are allowed to show, with the credit its licence asks for."""
+    college = models.ForeignKey(College, on_delete=models.CASCADE, related_name="photos")
+    image_url = models.URLField(max_length=500)
+    page_url = models.URLField(max_length=500, blank=True, help_text="The page that states the photographer and licence.")
+    caption = models.CharField(max_length=200, blank=True)
+    credit = models.CharField(max_length=200, help_text="Photographer or owner, as it must be shown.")
+    licence = models.CharField(max_length=40, choices=as_choices(PHOTO_LICENCES))
+    licence_url = models.URLField(max_length=300, blank=True)
+    position = models.PositiveSmallIntegerField(default=0, help_text="Lower numbers are shown first.")
+    checked = models.DateField()
+
+    class Meta:
+        ordering = ["position", "id"]
+        constraints = [
+            models.UniqueConstraint(fields=["college", "image_url"], name="unique_photo_per_college"),
+        ]
+
+    def clean(self):
+        problems = photo_problems(self.image_url or "", self.page_url, self.licence, self.licence_url)
+        if problems:
+            raise ValidationError(problems)
+
+    def __str__(self):
+        return f"{self.college} - {self.caption or self.image_url}"
+
+
+class Placement(models.Model):
+    """What a college reported about one graduating batch of one programme level."""
+    college = models.ForeignKey(College, on_delete=models.CASCADE, related_name="placements")
+    list_name = models.CharField(max_length=20, blank=True, choices=as_choices(NIRF_LISTS),
+                                 help_text="The NIRF list the report was made for: its numbers cover that discipline only.")
+    programme = models.CharField(max_length=100, help_text="e.g. UG (4 years)")
+    academic_year = models.CharField(max_length=9, help_text="Year the batch graduated, e.g. 2023-24")
+    graduated = models.PositiveIntegerField(null=True, blank=True)
+    placed = models.PositiveIntegerField(null=True, blank=True)
+    higher_studies = models.PositiveIntegerField(null=True, blank=True)
+    median_salary = models.PositiveIntegerField(null=True, blank=True, help_text="Rupees per year")
+    source_url = models.URLField(max_length=500)
+    checked = models.DateField()
+
+    class Meta:
+        ordering = ["list_name", "programme", "-academic_year"]
+        constraints = [
+            models.UniqueConstraint(fields=["college", "list_name", "programme", "academic_year"],
+                                    name="unique_placement_batch"),
+        ]
+
+    def __str__(self):
+        return f"{self.college} - {self.programme} {self.academic_year}"
+
+
+class CollegeFact(models.Model):
+    """One detail of a college (phone, hostel, NAAC grade...) and the page that states it."""
+    college = models.ForeignKey(College, on_delete=models.CASCADE, related_name="facts")
+    kind = models.CharField(max_length=20, choices=as_choices(FACT_KINDS))
+    value = models.CharField(max_length=300)
+    academic_year = models.CharField(max_length=9, blank=True, help_text="For a value that changes yearly, e.g. 2026-27")
+    source_url = models.URLField(max_length=500)
+    checked = models.DateField()
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [
+            models.UniqueConstraint(fields=["college", "kind"], name="unique_fact_kind_per_college"),
+        ]
+
+    def __str__(self):
+        return f"{self.college} - {self.kind}: {self.value}"
 
 
 class Course(models.Model):

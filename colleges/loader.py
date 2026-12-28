@@ -11,10 +11,13 @@ from urllib.parse import urlparse
 from django.db import transaction
 
 from .choices import (
-    COUNSELLINGS, FEE_PERIODS, GENDER_POOLS, INSTITUTION_TYPES, NIRF_LISTS,
-    OWNERSHIP_TYPES, QUOTAS, SEAT_TYPES,
+    COUNSELLINGS, FACT_KINDS, FEE_PERIODS, GENDER_POOLS, INSTITUTION_TYPES, NAAC_GRADES, NIRF_LISTS,
+    OWNERSHIP_TYPES, PHOTO_LICENCES, QUOTAS, SEAT_TYPES,
 )
-from .models import College, CollegeSource, Course, Cutoff, Exam, Ranking, Stream
+from .models import (
+    College, CollegeFact, CollegePhoto, CollegeSource, Course, Cutoff, Exam, Placement, Ranking, Stream,
+    photo_problems,
+)
 
 COLUMNS = {
     "colleges.csv": (
@@ -33,6 +36,14 @@ COLUMNS = {
         "seat_type", "gender_pool", "opening_rank", "closing_rank", "preparatory",
         "source_url",
     ),
+    "photos.csv": (
+        "slug", "image_url", "page_url", "caption", "credit", "licence", "licence_url", "position", "checked",
+    ),
+    "placements.csv": (
+        "slug", "list", "programme", "academic_year", "graduated", "placed", "higher_studies",
+        "median_salary", "source_url", "checked",
+    ),
+    "facts.csv": ("slug", "kind", "value", "academic_year", "source_url", "checked"),
 }
 COVERABLE_FIELDS = ("name", "city", "district", "state", "ownership_type", "institution_type", "estd_year", "website", "streams")
 AGGREGATOR_DOMAINS = ("collegedekho.com", "shiksha.com", "careers360.com", "collegedunia.com", "getmyuni.com")
@@ -387,6 +398,85 @@ def _validate_cutoffs(rows, ctx, errors):
     return records
 
 
+def _known_slug(c, ctx):
+    slug = c.slug()
+    if slug not in ctx.file_slugs | ctx.db_slugs:
+        c.fail(f"slug {slug!r} is not in colleges.csv or the database")
+    return slug
+
+
+def _validate_photos(rows, ctx, errors):
+    filename, keys, records = "photos.csv", Keys("photos.csv", errors), []
+    for line, row in rows:
+        c = RowChecker(filename, line, row, errors)
+        slug = _known_slug(c, ctx)
+        image_url = c.url("image_url", required=True)
+        values = {
+            "page_url": c.url("page_url"),
+            "caption": c.text("caption", max_length=200),
+            "credit": c.text("credit", max_length=200, required=True),
+            "licence": c.choice("licence", PHOTO_LICENCES, required=True),
+            "licence_url": c.url("licence_url", max_length=300),
+            "position": c.integer("position", 0, 1000) or 0,
+            "checked": c.day("checked", required=True),
+        }
+        for problem in photo_problems(image_url, values["page_url"], values["licence"], values["licence_url"]):
+            c.fail(problem)
+        if keys.check((slug, image_url), line) and c.ok:
+            records.append({"slug": slug, "key": {"image_url": image_url}, "values": values})
+    return records
+
+
+def _validate_placements(rows, ctx, errors):
+    filename, keys, records = "placements.csv", Keys("placements.csv", errors), []
+    for line, row in rows:
+        c = RowChecker(filename, line, row, errors)
+        slug = _known_slug(c, ctx)
+        key = {
+            "list_name": c.choice("list", NIRF_LISTS),
+            "programme": c.text("programme", max_length=100, required=True),
+            "academic_year": c.academic_year("academic_year"),
+        }
+        if not row["academic_year"]:
+            c.fail("academic_year is required")
+        values = {
+            "graduated": c.integer("graduated", 0),
+            "placed": c.integer("placed", 0),
+            "higher_studies": c.integer("higher_studies", 0),
+            "median_salary": c.integer("median_salary", 1),
+            "source_url": c.url("source_url", required=True),
+            "checked": c.day("checked", required=True),
+        }
+        if all(values[name] is None for name in ("graduated", "placed", "higher_studies", "median_salary")):
+            c.fail("a placement row needs at least one number")
+        if keys.check((slug, *key.values()), line) and c.ok:
+            records.append({"slug": slug, "key": key, "values": values})
+    return records
+
+
+def _validate_facts(rows, ctx, errors):
+    filename, keys, records = "facts.csv", Keys("facts.csv", errors), []
+    for line, row in rows:
+        c = RowChecker(filename, line, row, errors)
+        slug = _known_slug(c, ctx)
+        kind = c.choice("kind", FACT_KINDS, required=True)
+        values = {
+            "value": c.text("value", max_length=300, required=True),
+            "academic_year": c.academic_year("academic_year"),
+            "source_url": c.url("source_url", required=True),
+            "checked": c.day("checked", required=True),
+        }
+        if kind == "NAAC grade" and values["value"] not in NAAC_GRADES:
+            c.fail(f"a NAAC grade must be one of: {', '.join(NAAC_GRADES)} (got {values['value']!r})")
+        if kind == "Email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", values["value"]):
+            c.fail(f"not an email address: {values['value']!r}")
+        if kind == "Hostel fee" and not values["academic_year"]:
+            c.fail("academic_year is required for a hostel fee")
+        if keys.check((slug, kind), line) and c.ok:
+            records.append({"slug": slug, "key": {"kind": kind}, "values": values})
+    return records
+
+
 def _validate(data_dir, report):
     errors = report.errors
     raw = {name: _read_rows(data_dir / name, name, errors, required=(name == "colleges.csv")) for name in COLUMNS}
@@ -413,6 +503,9 @@ def _validate(data_dir, report):
         "rankings": _validate_rankings(raw["rankings.csv"], ctx, errors),
         "courses": _validate_courses(raw["courses.csv"], ctx, errors),
         "cutoffs": _validate_cutoffs(raw["cutoffs.csv"], ctx, errors),
+        "photos": _validate_photos(raw["photos.csv"], ctx, errors),
+        "placements": _validate_placements(raw["placements.csv"], ctx, errors),
+        "facts": _validate_facts(raw["facts.csv"], ctx, errors),
     }
 
 
@@ -603,6 +696,28 @@ def _write_cutoffs(records, colleges, courses, report):
     _save(Cutoff, new, dirty, report, "cutoff")
 
 
+def _write_details(model, kind, records, colleges, report):
+    """Photos, placements and facts: one row per key, each with its own source. A row whose numbers
+    differ from the database is reported and left as it is, so a value never gets another's source."""
+    if not records:
+        return
+    names = list(records[0]["key"])
+    existing = {(o.college.slug, *(getattr(o, n) for n in names)): o
+                for o in model.objects.select_related("college")}
+    new, dirty = [], {}
+    for rec in records:
+        key = (rec["slug"], *rec["key"].values())
+        obj = existing.get(key)
+        if obj is None:
+            new.append(model(college=colleges[rec["slug"]], **rec["key"], **rec["values"]))
+            continue
+        changed, _ = _fill(obj, f"{kind}:" + ":".join(map(str, key)), rec["values"], report, kind,
+                           groups=(frozenset(rec["values"]),))
+        if changed:
+            dirty[obj] = changed
+    _save(model, new, dirty, report, kind)
+
+
 def load_college_data(data_dir, *, dry_run=False):
     data_dir = Path(data_dir)
     report = LoadReport()
@@ -615,6 +730,9 @@ def load_college_data(data_dir, *, dry_run=False):
         _write_rankings(records["rankings"], colleges, report)
         courses = _write_courses(records["courses"], colleges, report)
         _write_cutoffs(records["cutoffs"], colleges, courses, report)
+        _write_details(CollegePhoto, "photo", records["photos"], colleges, report)
+        _write_details(Placement, "placement", records["placements"], colleges, report)
+        _write_details(CollegeFact, "fact", records["facts"], colleges, report)
         if dry_run:
             transaction.set_rollback(True)
     return report

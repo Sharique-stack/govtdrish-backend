@@ -1,8 +1,8 @@
 from django.contrib import admin
 
 from .models import (
-    Alumni, College, CollegeOutcome, CollegeSource, Course, Cutoff, Exam, Lead,
-    Ranking, Scholarship, Stream,
+    Alumni, College, CollegeFact, CollegeOutcome, CollegePhoto, CollegeSource, Course, Cutoff,
+    Exam, Lead, Placement, Ranking, Scholarship, Stream,
 )
 
 # Existing registrations...
@@ -20,6 +20,21 @@ class RankingInline(admin.TabularInline):
     extra = 0
 
 
+class CollegePhotoInline(admin.StackedInline):
+    model = CollegePhoto
+    extra = 0
+
+
+class PlacementInline(admin.TabularInline):
+    model = Placement
+    extra = 0
+
+
+class CollegeFactInline(admin.TabularInline):
+    model = CollegeFact
+    extra = 0
+
+
 class CourseInline(admin.TabularInline):
     model = Course
     extra = 1
@@ -32,7 +47,7 @@ class CollegeAdmin(admin.ModelAdmin):
     search_fields = ('name', 'city', 'district', 'slug')
     filter_horizontal = ('streams',)
     prepopulated_fields = {'slug': ('name',)}
-    inlines = [CollegeSourceInline, RankingInline, CourseInline]
+    inlines = [CollegeSourceInline, RankingInline, CourseInline, CollegePhotoInline, PlacementInline, CollegeFactInline]
 
 
 @admin.register(Course)

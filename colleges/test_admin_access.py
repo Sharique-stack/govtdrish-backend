@@ -2,10 +2,13 @@ from django.contrib import admin
 from django.contrib.auth.models import Group, User
 from django.test import RequestFactory, TestCase
 
-from .models import College, CollegeSource, Course, Cutoff, Exam, Lead, Ranking, Stream
+from .models import (
+    College, CollegeFact, CollegePhoto, CollegeSource, Course, Cutoff, Exam, Lead, Placement, Ranking, Stream,
+)
 
 EDITOR_PERMS = {f"{action}_{model}" for action in ("view", "add", "change")
-                for model in ("college", "collegesource", "course", "ranking", "cutoff", "stream", "exam")}
+                for model in ("college", "collegesource", "course", "ranking", "cutoff", "stream", "exam",
+                              "collegephoto", "placement", "collegefact")}
 
 
 class AdminAccessTests(TestCase):
@@ -31,9 +34,9 @@ class AdminAccessTests(TestCase):
     def test_editor_cannot_delete(self):
         self.assertFalse(self.editor().has_perm("colleges.delete_college"))
 
-    def test_college_admin_shows_sources_rankings_and_courses_inline(self):
+    def test_college_admin_shows_its_related_tables_inline(self):
         inlines = [inline.model for inline in admin.site._registry[College].inlines]
-        self.assertEqual(inlines, [CollegeSource, Ranking, Course])
+        self.assertEqual(inlines, [CollegeSource, Ranking, Course, CollegePhoto, Placement, CollegeFact])
 
     def test_new_tables_are_registered(self):
         for model in (Ranking, Cutoff, Stream, Exam):

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import College, CollegeSource, Course, Lead, Ranking, Scholarship, CollegeOutcome, Alumni
+from .models import College, CollegeSource, Course, Lead, Ranking, Scholarship, CollegeFact, CollegeOutcome, CollegePhoto, Alumni, Placement
 from .queries import ranked_colleges
 
 class CourseSerializer(serializers.ModelSerializer):
@@ -29,6 +29,24 @@ class RankingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Ranking
         fields = ['framework', 'list', 'year', 'rank', 'source_url']
+
+class CollegePhotoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CollegePhoto
+        fields = ['image_url', 'page_url', 'caption', 'credit', 'licence', 'licence_url']
+
+class PlacementSerializer(serializers.ModelSerializer):
+    list = serializers.CharField(source='list_name', read_only=True)
+
+    class Meta:
+        model = Placement
+        fields = ['list', 'programme', 'academic_year', 'graduated', 'placed', 'higher_studies',
+                  'median_salary', 'source_url', 'checked']
+
+class CollegeFactSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CollegeFact
+        fields = ['kind', 'value', 'academic_year', 'source_url', 'checked']
 
 class CollegeOutcomeSerializer(serializers.ModelSerializer):
     class Meta:
@@ -76,13 +94,16 @@ class CollegeDetailSerializer(CollegeListSerializer):
     outcome = CollegeOutcomeSerializer(read_only=True)
     sources = CollegeSourceSerializer(many=True, read_only=True)
     rankings = RankingSerializer(many=True, read_only=True)
+    photos = CollegePhotoSerializer(many=True, read_only=True)
+    placements = PlacementSerializer(many=True, read_only=True)
+    facts = CollegeFactSerializer(many=True, read_only=True)
     related_colleges = serializers.SerializerMethodField()
     cutoff_rank = serializers.SerializerMethodField()  # always null
 
     class Meta(CollegeListSerializer.Meta):
         fields = CollegeListSerializer.Meta.fields + [
             'website', 'description', 'sources', 'rankings', 'cutoff_rank',
-            'courses', 'outcome', 'related_colleges',
+            'courses', 'photos', 'placements', 'facts', 'outcome', 'related_colleges',
         ]
 
     def get_cutoff_rank(self, obj):
